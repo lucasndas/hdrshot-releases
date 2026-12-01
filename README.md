@@ -42,7 +42,7 @@ Com o HDR ligado, muitas ferramentas de captura entregam prints lavados, porque 
 </p>
 
 - **Vídeo MP4** (H.264 ou HEVC) com o encoder de hardware da placa de vídeo, com o som do computador e o microfone. Os dois ligam e desligam durante a gravação.
-- **GIF** com o [gifski](https://gif.ski), um encoder que gera GIFs com cores muito melhores que o comum.
+- **GIF** com as cores escolhidas quadro a quadro; em cada quadro só entra o que mudou, então os arquivos ficam pequenos.
 - Grave uma região, uma janela (ela é seguida se você movê-la) ou a tela inteira. A gravação atravessa monitores e pausa sozinha se a janela gravada for minimizada.
 
 ## Configurações
@@ -86,4 +86,4 @@ Windows 10 ou 11, 64 bits. Nas edições "N" do Windows, a gravação de vídeo 
 
 ## Licenças
 
-O hdrshot usa o [gifski](https://github.com/ImageOptim/gifski) (AGPL-3.0) para os GIFs e a fonte [IBM Plex Sans](https://github.com/IBM/plex) (SIL Open Font License).
+O hdrshot usa a fonte [IBM Plex Sans](https://github.com/IBM/plex) (SIL Open Font License).
