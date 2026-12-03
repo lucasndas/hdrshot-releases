@@ -36,7 +36,10 @@ Peça ao seu agente para documentar um fluxo, conferir uma mudança na interface
 Muitas ferramentas de print para agentes só enxergam páginas da web. O Trailshot captura o que estiver na tela do Windows: programas, jogos, vários monitores, HDR.
 
 <p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/agente-claro.gif">
   <img src="docs/img/agente.gif" width="800" alt="Um agente de IA recebe o pedido de documentar como deixar o Trailshot em inglês, captura cada passo pelo Trailshot, confere as imagens, refaz um print em que uma dica cobria a opção e entrega a trilha de prints com um README">
+  </picture>
 </p>
 
 | Ferramenta | O que faz |

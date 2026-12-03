@@ -36,7 +36,10 @@ Ask your agent to document a flow, check a UI change or record a bug. It drives 
 Many screenshot tools for agents only see web pages. Trailshot captures whatever is on your Windows screen: desktop apps, games, several monitors, HDR.
 
 <p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/agente-claro-en.gif">
   <img src="docs/img/agente-en.gif" width="800" alt="An AI agent is asked to document how to switch Trailshot to Portuguese, captures each step through Trailshot, checks the images, retakes one where a tooltip covered the option and delivers the screenshot trail with a README">
+  </picture>
 </p>
 
 | Tool | What it does |
