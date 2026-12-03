@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lucasndas/trailshot-releases/releases/latest"><b>Baixar para Windows</b></a>
+  <a href="https://trailshot.app/pt/"><b>trailshot.app</b></a>
   &nbsp;&nbsp;&nbsp;
   <a href="https://github.com/lucasndas/trailshot-releases/releases">Todas as versões</a>
 </p>
