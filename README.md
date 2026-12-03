@@ -11,8 +11,7 @@
 <p align="center">
   The screenshot and screen recording tool for Windows that your AI agent can use.<br>
   Agents like Claude Code capture any app through its MCP server, check every image against your request and leave you a trail of screenshots.<br>
-  You get instant Print Screen, correct HDR colors, video and GIF.<br>
-  <sub>Formerly hdrshot.</sub>
+  You get instant Print Screen, correct HDR colors, video and GIF.
 </p>
 
 <p align="center">

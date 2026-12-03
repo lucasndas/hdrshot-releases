@@ -11,8 +11,7 @@
 <p align="center">
   A ferramenta de print e gravação de tela para Windows que o seu agente de IA consegue usar.<br>
   Agentes como o Claude Code capturam qualquer programa pelo servidor MCP, conferem cada imagem contra o seu pedido e deixam uma trilha de prints para você.<br>
-  Para você também: Print Screen instantâneo, cores certas no HDR, vídeo e GIF.<br>
-  <sub>Antes se chamava hdrshot.</sub>
+  Para você também: Print Screen instantâneo, cores certas no HDR, vídeo e GIF.
 </p>
 
 <p align="center">
