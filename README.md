@@ -38,9 +38,11 @@ Many screenshot tools for agents only see web pages. Trailshot captures whatever
 
 | Tool | What it does |
 |---|---|
-| `capture` | Screenshot of a monitor, a region or a window (even when covered by other windows), with correct HDR colors. Can save it with a name, in a folder, so a documented flow stays in order. |
+| `capture` | Screenshot of a monitor, a region or a window (even when covered by other windows), with correct HDR colors. Can save it with a name, in a folder, so a documented flow stays in order, draw arrows, boxes, highlights and text on it, and copy it to the clipboard if you allow it. |
+| `annotate` | Mark up a saved screenshot with the same tools you use (arrow, rectangle, highlighter, line, text). Redoing it replaces the previous marks, so the agent can fix a mark that landed in the wrong place. |
 | `record` | MP4 or GIF of a monitor, a region or a window, up to your limit. You see the recording bar and can stop it. |
 | `list_monitors`, `list_windows` | Find what to capture. |
+| `find_elements` | The buttons, fields and links of a window, by name, with their exact position. Annotations can point at an element by name instead of pixels. |
 | `get_settings` | Learn your limits before starting. |
 | `request_settings_change` | Ask for a longer recording or larger images, if you allow it. |
 

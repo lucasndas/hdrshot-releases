@@ -38,9 +38,11 @@ Muitas ferramentas de print para agentes só enxergam páginas da web. O Trailsh
 
 | Ferramenta | O que faz |
 |---|---|
-| `capture` | Print de um monitor, de uma região ou de uma janela (mesmo coberta por outras), com as cores certas no HDR. Pode salvar com nome, numa pasta, para o fluxo documentado ficar em ordem. |
+| `capture` | Print de um monitor, de uma região ou de uma janela (mesmo coberta por outras), com as cores certas no HDR. Pode salvar com nome, numa pasta, para o fluxo documentado ficar em ordem, desenhar setas, retângulos, marca-texto e texto, e copiar para a área de transferência se você deixar. |
+| `annotate` | Anota um print salvo com as mesmas ferramentas que você usa (seta, retângulo, marca-texto, linha, texto). Anotar de novo troca as marcas anteriores, então o agente corrige uma marca que caiu no lugar errado. |
 | `record` | MP4 ou GIF de um monitor, de uma região ou de uma janela, até o seu limite. Você vê a barra de gravação e pode parar. |
 | `list_monitors`, `list_windows` | Encontrar o que capturar. |
+| `find_elements` | Os botões, campos e links de uma janela, pelo nome, com a posição exata. As anotações podem apontar para um elemento pelo nome em vez de pixels. |
 | `get_settings` | Saber os seus limites antes de começar. |
 | `request_settings_change` | Pedir uma gravação mais longa ou imagens maiores, se você deixar. |
 
