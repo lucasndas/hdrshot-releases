@@ -23,6 +23,10 @@
   <img src="docs/img/demo-en.gif" width="860" alt="Print Screen freezes the screen, a region is selected, an arrow is drawn and the image is copied">
 </p>
 
+<p align="center">
+  <b>New:</b> AI agents like Claude Code can now take screenshots and record through hdrshot. <a href="#new-let-ai-agents-use-hdrshot-mcp">See how it works</a>
+</p>
+
 ## Press Print Screen, then paste
 
 The screen freezes, you drag to pick a region and, when you let go, the image is already on the clipboard. Ctrl+V works right away, with no waiting for the app to save anything.
@@ -49,6 +53,53 @@ With HDR on, many capture tools produce washed-out screenshots because they read
 - **Pick the microphone** in Settings, in the tray icon menu or by right-clicking the microphone on the recording bar. You can switch in the middle of a recording.
 - **GIF** with colors picked frame by frame; each frame only stores what changed, so files stay small.
 - Record a region, a window (followed if you move it) or the full screen. Recording spans monitors and pauses by itself if the recorded window is minimized.
+
+## New: let AI agents use hdrshot (MCP)
+
+AI agents like **Claude Code** can now take screenshots and record the screen through hdrshot, with the same correct HDR colors. Ask for something like *"document the sign-up flow with screenshots"*: the agent drives the app with its own tools, captures each step with hdrshot, looks at every image to check it shows what you asked for, retakes what didn't come out right and saves the set, numbered, in a folder.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/config-agentes-claro-en.png">
+    <img src="docs/img/config-agentes-escuro-en.png" width="720" alt="Settings, AI agents page: allow agents, copy the configuration, access token, what happens on each use, changes requested by the agent, recording limit, image size and wait after a wrong token">
+  </picture>
+</p>
+
+**You stay in control**
+
+- **Off by default.** When it's on, hdrshot only answers your own Windows user, opens no network port and every request needs the access token. Creating a new token cancels the old one at once.
+- **On each use:** do nothing, show a notification, or ask first. Requests show up as hdrshot notices in the corner of the screen, without taking focus from your game.
+- **Your limits:** the maximum recording length (or no recording at all) and the size of the images sent to the agent.
+- **Changing settings:** the agent can ask for a longer recording or larger images, and you choose whether that's refused, asked or allowed. Turning access on, the token and the notices are never up to the agent.
+- hdrshot's own notices never show up in your screenshots or recordings.
+
+| | |
+|---|---|
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-pedido-claro-en.png"><img src="docs/img/aviso-pedido-escuro-en.png" alt="An AI agent asks for permission to record a video of the Chrome window for 30 s, with Deny and Allow buttons"></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-mudanca-claro-en.png"><img src="docs/img/aviso-mudanca-escuro-en.png" alt="An AI agent asks to raise the recording limit from 1 to 2 minutes and says why"></picture> |
+| **Ask first:** nothing is captured until you click Allow. | **Changing a limit:** the agent says what it needs and why. |
+
+**What the agent can do**
+
+| Tool | What it does |
+|---|---|
+| `capture` | Screenshot of a monitor, a region or a window (even when covered by other windows). Can be saved with a name, in a subfolder. |
+| `record` | MP4 or GIF of a monitor, a region or a window, up to your limit. You see the recording bar and can stop it. |
+| `list_monitors`, `list_windows` | Find what to capture. |
+| `get_settings` | Learn your limits before starting. |
+| `request_settings_change` | Ask for different settings, as described above. |
+
+**Connect an agent**
+
+1. In hdrshot, open Settings → **AI agents** and turn on **Allow AI agents**.
+2. Click **Copy** next to *Agent configuration* and paste it into your MCP client's configuration.
+
+For Claude Code, the same in one command (get the token with **Copy** next to *Access token*):
+
+```powershell
+claude mcp add --scope user hdrshot --env HDRSHOT_TOKEN=YOUR_TOKEN -- "$env:LOCALAPPDATA\Programs\hdrshot\hdrshot.exe" --mcp
+```
+
+hdrshot needs to be open, in the tray, while the agent uses it.
 
 ## Settings
 

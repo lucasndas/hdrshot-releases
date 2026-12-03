@@ -23,6 +23,10 @@
   <img src="docs/img/demo.gif" width="860" alt="Print Screen congela a tela, a região é selecionada, uma seta é desenhada e a imagem é copiada">
 </p>
 
+<p align="center">
+  <b>Novidade:</b> agentes de IA como o Claude Code agora tiram prints e gravam pelo hdrshot. <a href="#novidade-agentes-de-ia-usando-o-hdrshot-mcp">Veja como funciona</a>
+</p>
+
 ## Aperte Print Screen e cole
 
 A tela congela, você arrasta para escolher a região e, ao soltar, a imagem já está na área de transferência. O Ctrl+V funciona na hora, sem esperar o programa salvar nada.
@@ -49,6 +53,53 @@ Com o HDR ligado, muitas ferramentas de captura entregam prints lavados, porque 
 - **Escolha o microfone** nas Configurações, no menu do ícone ou clicando com o botão direito no microfone da barra de gravação. Dá para trocar no meio da gravação.
 - **GIF** com as cores escolhidas quadro a quadro; em cada quadro só entra o que mudou, então os arquivos ficam pequenos.
 - Grave uma região, uma janela (ela é seguida se você movê-la) ou a tela inteira. A gravação atravessa monitores e pausa sozinha se a janela gravada for minimizada.
+
+## Novidade: agentes de IA usando o hdrshot (MCP)
+
+Agentes de IA como o **Claude Code** agora tiram prints e gravam a tela pelo hdrshot, com as mesmas cores certas no HDR. Peça algo como *"documente com prints o fluxo de cadastro"*: o agente navega pelo programa com as ferramentas dele, captura cada passo com o hdrshot, olha cada imagem para conferir se mostra o que você pediu, refaz o que não ficou bom e salva o conjunto, numerado, numa pasta.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/config-agentes-claro.png">
+    <img src="docs/img/config-agentes-escuro.png" width="720" alt="Configurações, página Agentes de IA: permitir agentes, copiar a configuração, token de acesso, o que fazer a cada uso, mudanças pedidas pelo agente, limite de gravação, tamanho da imagem e espera após token errado">
+  </picture>
+</p>
+
+**Você continua no controle**
+
+- **Vem desligado.** Ligado, o hdrshot só atende o seu próprio usuário do Windows, não abre nenhuma porta de rede e todo pedido precisa do token de acesso. Gerar um token novo cancela o antigo na hora.
+- **A cada uso:** não fazer nada, mostrar um aviso ou perguntar antes. Os pedidos aparecem como avisos do hdrshot no canto da tela, sem tirar o foco do seu jogo.
+- **Os seus limites:** o tempo máximo de gravação (ou nenhuma gravação) e o tamanho das imagens enviadas ao agente.
+- **Mudar configurações:** o agente pode pedir uma gravação mais longa ou imagens maiores, e você escolhe se isso é recusado, perguntado ou permitido. Ligar o acesso, o token e os avisos nunca ficam por conta do agente.
+- Os avisos do hdrshot nunca aparecem nos seus prints nem nas gravações.
+
+| | |
+|---|---|
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-pedido-claro.png"><img src="docs/img/aviso-pedido-escuro.png" alt="Um agente de IA pede permissão para gravar vídeo da janela do Chrome por 30 s, com os botões Negar e Permitir"></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-mudanca-claro.png"><img src="docs/img/aviso-mudanca-escuro.png" alt="Um agente de IA pede para aumentar o limite de gravação de 1 para 2 minutos e explica o motivo"></picture> |
+| **Perguntar antes:** nada é capturado até você clicar em Permitir. | **Mudar um limite:** o agente diz o que precisa e por quê. |
+
+**O que o agente pode fazer**
+
+| Ferramenta | O que faz |
+|---|---|
+| `capture` | Print de um monitor, de uma região ou de uma janela (mesmo coberta por outras). Pode salvar com nome, numa subpasta. |
+| `record` | MP4 ou GIF de um monitor, de uma região ou de uma janela, até o seu limite. Você vê a barra de gravação e pode parar. |
+| `list_monitors`, `list_windows` | Encontrar o que capturar. |
+| `get_settings` | Saber os seus limites antes de começar. |
+| `request_settings_change` | Pedir outra configuração, como explicado acima. |
+
+**Conectar um agente**
+
+1. No hdrshot, abra Configurações → **Agentes de IA** e ligue **Permitir agentes de IA**.
+2. Clique em **Copiar** ao lado de *Configuração do agente* e cole na configuração do seu cliente MCP.
+
+No Claude Code, o mesmo num comando só (pegue o token em **Copiar**, ao lado de *Token de acesso*):
+
+```powershell
+claude mcp add --scope user hdrshot --env HDRSHOT_TOKEN=SEU_TOKEN -- "$env:LOCALAPPDATA\Programs\hdrshot\hdrshot.exe" --mcp
+```
+
+O hdrshot precisa estar aberto, na bandeja, enquanto o agente usa.
 
 ## Configurações
 
