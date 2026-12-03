@@ -2,21 +2,22 @@
   <img src="docs/img/icone.png" width="88" alt="">
 </p>
 
-<h1 align="center">hdrshot</h1>
+<h1 align="center">Trailshot</h1>
 
 <p align="center">
   <b>English</b> &nbsp;|&nbsp; <a href="README.pt-BR.md">Português</a>
 </p>
 
 <p align="center">
-  Screen capture for Windows with the right colors in HDR.<br>
-  Instant screenshots with annotations, GIF and video, in a light app that lives in the tray.
+  Screenshots and screen recording for Windows, for you and your AI agents.<br>
+  Instant screenshots with annotations, GIF and video with the right colors in HDR, and an MCP server so agents like Claude Code can capture the screen and check their own work.<br>
+  <sub>Formerly hdrshot.</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/lucasndas/hdrshot-releases/releases/latest"><b>Download for Windows</b></a>
+  <a href="https://github.com/lucasndas/trailshot-releases/releases/latest"><b>Download for Windows</b></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/lucasndas/hdrshot-releases/releases">All versions</a>
+  <a href="https://github.com/lucasndas/trailshot-releases/releases">All versions</a>
 </p>
 
 <p align="center">
@@ -24,14 +25,14 @@
 </p>
 
 <p align="center">
-  <b>New:</b> AI agents like Claude Code can now take screenshots and record through hdrshot. <a href="#new-let-ai-agents-use-hdrshot-mcp">See how it works</a>
+  <b>New:</b> AI agents like Claude Code can now take screenshots and record through Trailshot. <a href="#new-let-ai-agents-use-trailshot-mcp">See how it works</a>
 </p>
 
 ## Press Print Screen, then paste
 
 The screen freezes, you drag to pick a region and, when you let go, the image is already on the clipboard. Ctrl+V works right away, with no waiting for the app to save anything.
 
-Hover a window, a panel or even a button inside your browser and click: hdrshot selects the whole element. The mouse wheel moves up and down between levels (button, panel, window).
+Hover a window, a panel or even a button inside your browser and click: Trailshot selects the whole element. The mouse wheel moves up and down between levels (button, panel, window).
 
 <p align="center">
   <img src="docs/img/print-en.png" width="860" alt="Selection over a chart with a red arrow, rectangle and text, and the toolbar beside it">
@@ -41,7 +42,7 @@ After selecting, you can adjust the edges and annotate: pencil, line, arrow, rec
 
 ## The right colors in HDR
 
-With HDR on, many capture tools produce washed-out screenshots because they read the screen through the old Windows format. hdrshot captures the full HDR image and converts it for the screenshot using your monitor's white level. The result looks just like what you see, even on top of full-screen games.
+With HDR on, many capture tools produce washed-out screenshots because they read the screen through the old Windows format. Trailshot captures the full HDR image and converts it for the screenshot using your monitor's white level. The result looks just like what you see, even on top of full-screen games.
 
 ## Video and GIF
 
@@ -54,9 +55,9 @@ With HDR on, many capture tools produce washed-out screenshots because they read
 - **GIF** with colors picked frame by frame; each frame only stores what changed, so files stay small.
 - Record a region, a window (followed if you move it) or the full screen. Recording spans monitors and pauses by itself if the recorded window is minimized.
 
-## New: let AI agents use hdrshot (MCP)
+## New: let AI agents use Trailshot (MCP)
 
-AI agents like **Claude Code** can now take screenshots and record the screen through hdrshot, with the same correct HDR colors. Ask for something like *"document the sign-up flow with screenshots"*: the agent drives the app with its own tools, captures each step with hdrshot, looks at every image to check it shows what you asked for, retakes what didn't come out right and saves the set, numbered, in a folder.
+AI agents like **Claude Code** can now take screenshots and record the screen through Trailshot, with the same correct HDR colors. Ask for something like *"document the sign-up flow with screenshots"*: the agent drives the app with its own tools, captures each step with Trailshot, looks at every image to check it shows what you asked for, retakes what didn't come out right and saves the set, numbered, in a folder.
 
 <p align="center">
   <picture>
@@ -67,11 +68,11 @@ AI agents like **Claude Code** can now take screenshots and record the screen th
 
 **You stay in control**
 
-- **Off by default.** When it's on, hdrshot only answers your own Windows user, opens no network port and every request needs the access token. Creating a new token cancels the old one at once.
-- **On each use:** do nothing, show a notification, or ask first. Requests show up as hdrshot notices in the corner of the screen, without taking focus from your game.
+- **Off by default.** When it's on, Trailshot only answers your own Windows user, opens no network port and every request needs the access token. Creating a new token cancels the old one at once.
+- **On each use:** do nothing, show a notification, or ask first. Requests show up as Trailshot notices in the corner of the screen, without taking focus from your game.
 - **Your limits:** the maximum recording length (or no recording at all) and the size of the images sent to the agent.
 - **Changing settings:** the agent can ask for a longer recording or larger images, and you choose whether that's refused, asked or allowed. Turning access on, the token and the notices are never up to the agent.
-- hdrshot's own notices never show up in your screenshots or recordings.
+- Trailshot's own notices never show up in your screenshots or recordings.
 
 | | |
 |---|---|
@@ -90,27 +91,27 @@ AI agents like **Claude Code** can now take screenshots and record the screen th
 
 **Connect an agent**
 
-1. In hdrshot, open Settings → **AI agents** and turn on **Allow AI agents**.
+1. In Trailshot, open Settings → **AI agents** and turn on **Allow AI agents**.
 2. Click **Copy** next to *Agent configuration* and paste it into your MCP client's configuration.
 
 For Claude Code, the same in one command (get the token with **Copy** next to *Access token*):
 
 ```powershell
-claude mcp add --scope user hdrshot --env HDRSHOT_TOKEN=YOUR_TOKEN -- "$env:LOCALAPPDATA\Programs\hdrshot\hdrshot.exe" --mcp
+claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=YOUR_TOKEN -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
 ```
 
-hdrshot needs to be open, in the tray, while the agent uses it.
+Trailshot needs to be open, in the tray, while the agent uses it.
 
 ## Settings
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/img/config-atalhos-claro-en.png">
-    <img src="docs/img/config-atalhos-escuro-en.png" width="720" alt="hdrshot Settings, shortcuts page">
+    <img src="docs/img/config-atalhos-escuro-en.png" width="720" alt="Trailshot Settings, shortcuts page">
   </picture>
 </p>
 
-Every change applies right away, with no save button. Shortcuts are configurable and hdrshot tells you when one is already taken by another program. The window follows the Windows light or dark theme, and the whole app speaks English and Portuguese (Automatic follows the Windows language).
+Every change applies right away, with no save button. Shortcuts are configurable and Trailshot tells you when one is already taken by another program. The window follows the Windows light or dark theme, and the whole app speaks English and Portuguese (Automatic follows the Windows language).
 
 | Default shortcut | What it does |
 |---|---|
@@ -122,19 +123,19 @@ Every change applies right away, with no save button. Shortcuts are configurable
 
 ## Install
 
-1. Download **hdrshot-setup-*version*.exe** from the [latest version](https://github.com/lucasndas/hdrshot-releases/releases/latest).
+1. Download **trailshot-setup-*version*.exe** from the [latest version](https://github.com/lucasndas/trailshot-releases/releases/latest).
 2. Open the installer. It installs just for your user, without asking for an administrator password.
-3. hdrshot lives in the tray, next to the clock. Right-click it to open Settings.
+3. Trailshot lives in the tray, next to the clock. Right-click it to open Settings.
 
-Rather not install? Download **hdrshot.exe** from the same page and open it directly.
+Rather not install? Download **trailshot.exe** from the same page and open it directly.
 
 **"Windows protected your PC"**: the installer isn't digitally signed yet, so Windows shows this warning the first time. Click *More info* and then *Run anyway*.
 
-**Does Print Screen open the Snipping Tool?** On the General page in Settings, hdrshot shows a warning and fixes it in one click.
+**Does Print Screen open the Snipping Tool?** On the General page in Settings, Trailshot shows a warning and fixes it in one click.
 
 ## Updates
 
-The installed hdrshot checks for new versions on its own and lets you know with a notification; one click updates and reopens it. After updating, another notification shows what changed, and the What's new page in Settings keeps the history of every version. You can turn the checks off in Settings → General.
+The installed Trailshot checks for new versions on its own and lets you know with a notification; one click updates and reopens it. After updating, another notification shows what changed, and the What's new page in Settings keeps the history of every version. You can turn the checks off in Settings → General.
 
 ## Requirements
 
@@ -142,4 +143,4 @@ Windows 10 or 11, 64-bit. On "N" editions of Windows, video recording needs the 
 
 ## Licenses
 
-hdrshot uses the [IBM Plex Sans](https://github.com/IBM/plex) font (SIL Open Font License).
+Trailshot uses the [IBM Plex Sans](https://github.com/IBM/plex) font (SIL Open Font License).
