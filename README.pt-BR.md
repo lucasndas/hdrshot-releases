@@ -31,7 +31,7 @@
 
 ## Feito para agentes de IA
 
-Peça ao seu agente para documentar um fluxo, conferir uma mudança na interface ou gravar um bug. Ele navega pelo programa com as ferramentas dele e usa o Trailshot para ver o resultado: captura cada passo, olha cada imagem para conferir se mostra o que você pediu, refaz o que não ficou bom e salva o conjunto, numerado, numa pasta.
+Peça ao seu agente para documentar um fluxo, conferir uma mudança na interface ou gravar um bug. Ele usa o programa (com as ferramentas dele, ou pelo próprio Trailshot, se você deixar o agente agir) e usa o Trailshot para ver o resultado: captura cada passo, olha cada imagem para conferir se mostra o que você pediu, refaz o que não ficou bom e salva o conjunto, numerado, numa pasta.
 
 Muitas ferramentas de print para agentes só enxergam páginas da web. O Trailshot captura o que estiver na tela do Windows: programas, jogos, vários monitores, HDR.
 
@@ -48,6 +48,7 @@ Muitas ferramentas de print para agentes só enxergam páginas da web. O Trailsh
 | `find_elements` | Os botões, campos e links de uma janela, pelo nome, com a posição exata. As anotações podem apontar para um elemento pelo nome em vez de pixels. |
 | `get_settings` | Saber os seus limites antes de começar. |
 | `request_settings_change` | Pedir uma gravação mais longa ou imagens maiores, se você deixar. |
+| `desktop_*` | Usar os programas: ler o que está na janela, clicar, preencher campos, escolher opções, rolar, apertar teclas e abrir programas. Vem do [agent-desktop](https://github.com/vercel-labs/agent-desktop), da Vercel, que vai junto com o Trailshot. Age pela acessibilidade do Windows, por trás: os programas que ele abre ficam atrás das suas janelas, o seu mouse fica com você, e um segundo cursor, só dele, mostra onde está agindo (ou um aviso, quando o programa está coberto). Só se você permitir. |
 
 ### Você continua no controle
 
@@ -61,8 +62,16 @@ Muitas ferramentas de print para agentes só enxergam páginas da web. O Trailsh
 - **Desligado até você ligar.** Ligado, o Trailshot só atende o seu próprio usuário do Windows, não abre porta de rede e todo pedido precisa do seu token de acesso. Gerar um token novo cancela o antigo na hora.
 - **A cada uso:** não fazer nada, mostrar um aviso ou perguntar antes. Os pedidos aparecem no canto da tela sem tirar o foco do seu jogo.
 - **Os seus limites:** o tempo máximo de gravação (ou nenhuma gravação) e o tamanho das imagens enviadas ao agente.
+- **Agir no seu computador é com você:** em Configurações → Ações do agente, não permitir (o padrão), perguntar antes de cada clique ou permitir com um aviso. O agente nunca digita em campos de senha, e Ctrl+Shift+F12 para tudo na hora.
 - **Mudar configurações é com você:** o agente pode pedir; você escolhe se é recusado, perguntado ou permitido. O acesso e o token nunca ficam por conta do agente.
 - Os avisos do Trailshot nunca aparecem nos seus prints nem nas gravações.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/config-acoes-claro.png">
+    <img src="docs/img/config-acoes-escuro.png" width="720" alt="Configurações, página Ações do agente: clicar, digitar e abrir programas (não permitir, perguntar ou permitir), mouse e teclado de verdade, atalho para parar o agente e o componente agent-desktop">
+  </picture>
+</p>
 
 | | |
 |---|---|
@@ -156,4 +165,4 @@ Windows 10 ou 11, 64 bits. Nas edições "N" do Windows, a gravação de vídeo 
 
 ## Licenças
 
-O Trailshot usa a fonte [IBM Plex Sans](https://github.com/IBM/plex) (SIL Open Font License).
+O Trailshot usa a fonte [IBM Plex Sans](https://github.com/IBM/plex) (SIL Open Font License) e, nas ações do agente, o [agent-desktop](https://github.com/vercel-labs/agent-desktop) (Apache-2.0). A lista completa está em [trailshot.app/pt/licencas](https://trailshot.app/pt/licencas/) e no arquivo THIRD-PARTY-NOTICES.txt da pasta de instalação.

@@ -31,7 +31,7 @@
 
 ## Built for AI agents
 
-Ask your agent to document a flow, check a UI change or record a bug. It drives the app with its own tools and uses Trailshot to see the result: it captures each step, looks at every image to check it shows what you asked for, retakes what didn't come out right and saves the set, numbered, in a folder.
+Ask your agent to document a flow, check a UI change or record a bug. It drives the app (with its own tools, or through Trailshot itself if you let the agent act) and uses Trailshot to see the result: it captures each step, looks at every image to check it shows what you asked for, retakes what didn't come out right and saves the set, numbered, in a folder.
 
 Many screenshot tools for agents only see web pages. Trailshot captures whatever is on your Windows screen: desktop apps, games, several monitors, HDR.
 
@@ -48,6 +48,7 @@ Many screenshot tools for agents only see web pages. Trailshot captures whatever
 | `find_elements` | The buttons, fields and links of a window, by name, with their exact position. Annotations can point at an element by name instead of pixels. |
 | `get_settings` | Learn your limits before starting. |
 | `request_settings_change` | Ask for a longer recording or larger images, if you allow it. |
+| `desktop_*` | Operate apps: read what's in a window, click, fill in fields, pick options, scroll, press keys and open programs. Powered by Vercel's [agent-desktop](https://github.com/vercel-labs/agent-desktop), included with Trailshot. Works through Windows accessibility, behind the scenes: the programs it opens stay behind your windows, your mouse stays yours, and a second cursor of its own shows where it acts (or a notice, when that program is covered). Only if you allow it. |
 
 ### You stay in control
 
@@ -61,8 +62,16 @@ Many screenshot tools for agents only see web pages. Trailshot captures whatever
 - **Off until you turn it on.** Then Trailshot only answers your own Windows user, opens no network port and every request needs your access token. A new token cancels the old one at once.
 - **On each use:** do nothing, show a notification, or ask first. Requests show up in the corner of the screen without taking focus from your game.
 - **Your limits:** the maximum recording length (or no recording at all) and the size of the images sent to the agent.
+- **Acting on your computer is up to you:** in Settings → Agent actions, don't allow (the default), ask before each click, or allow with a notice. The agent never types into password fields, and Ctrl+Shift+F12 stops everything at once.
 - **Settings changes are up to you:** the agent can ask; you choose whether that's refused, asked or allowed. Access and the token are never up to the agent.
 - Trailshot's own notices never show up in your screenshots or recordings.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/config-acoes-claro-en.png">
+    <img src="docs/img/config-acoes-escuro-en.png" width="720" alt="Settings, Agent actions page: click, type and open programs (don't allow, ask or allow), real mouse and keyboard, the shortcut to stop the agent and the agent-desktop component">
+  </picture>
+</p>
 
 | | |
 |---|---|
@@ -156,4 +165,4 @@ Windows 10 or 11, 64-bit. On "N" editions of Windows, video recording needs the 
 
 ## Licenses
 
-Trailshot uses the [IBM Plex Sans](https://github.com/IBM/plex) font (SIL Open Font License).
+Trailshot uses the [IBM Plex Sans](https://github.com/IBM/plex) font (SIL Open Font License) and, for agent actions, [agent-desktop](https://github.com/vercel-labs/agent-desktop) (Apache-2.0). The full list is at [trailshot.app/licenses](https://trailshot.app/licenses/) and in THIRD-PARTY-NOTICES.txt in the install folder.
