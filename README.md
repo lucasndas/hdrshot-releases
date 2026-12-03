@@ -9,55 +9,42 @@
 </p>
 
 <p align="center">
-  Screenshots and screen recording for Windows, for you and your AI agents.<br>
-  Instant screenshots with annotations, GIF and video with the right colors in HDR, and an MCP server so agents like Claude Code can capture the screen and check their own work.<br>
+  The screenshot and screen recording tool for Windows that your AI agent can use.<br>
+  Agents like Claude Code capture any app through its MCP server, check every image against your request and leave you a trail of screenshots.<br>
+  You get instant Print Screen, correct HDR colors, video and GIF.<br>
   <sub>Formerly hdrshot.</sub>
 </p>
 
 <p align="center">
   <a href="https://trailshot.app"><b>trailshot.app</b></a>
   &nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/lucasndas/trailshot-releases/releases/latest/download/trailshot-setup.exe">Download for Windows</a>
+  &nbsp;&nbsp;&nbsp;
   <a href="https://github.com/lucasndas/trailshot-releases/releases">All versions</a>
 </p>
 
 <p align="center">
-  <img src="docs/img/demo-en.gif" width="860" alt="Print Screen freezes the screen, a region is selected, an arrow is drawn and the image is copied">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/trilha-claro-en.png">
+    <img src="docs/img/trilha-escuro-en.png" width="560" alt="Example: asked to document how to switch Trailshot to English, the agent saves 01-open-settings.png and 02-general-page.png, retakes 03-pick-english.png because a tooltip covered the option, checks each image and saves the set with a README">
+  </picture>
 </p>
 
-<p align="center">
-  <b>New:</b> AI agents like Claude Code can now take screenshots and record through Trailshot. <a href="#new-let-ai-agents-use-trailshot-mcp">See how it works</a>
-</p>
+## Built for AI agents
 
-## Press Print Screen, then paste
+Ask your agent to document a flow, check a UI change or record a bug. It drives the app with its own tools and uses Trailshot to see the result: it captures each step, looks at every image to check it shows what you asked for, retakes what didn't come out right and saves the set, numbered, in a folder.
 
-The screen freezes, you drag to pick a region and, when you let go, the image is already on the clipboard. Ctrl+V works right away, with no waiting for the app to save anything.
+Many screenshot tools for agents only see web pages. Trailshot captures whatever is on your Windows screen: desktop apps, games, several monitors, HDR.
 
-Hover a window, a panel or even a button inside your browser and click: Trailshot selects the whole element. The mouse wheel moves up and down between levels (button, panel, window).
+| Tool | What it does |
+|---|---|
+| `capture` | Screenshot of a monitor, a region or a window (even when covered by other windows), with correct HDR colors. Can save it with a name, in a folder, so a documented flow stays in order. |
+| `record` | MP4 or GIF of a monitor, a region or a window, up to your limit. You see the recording bar and can stop it. |
+| `list_monitors`, `list_windows` | Find what to capture. |
+| `get_settings` | Learn your limits before starting. |
+| `request_settings_change` | Ask for a longer recording or larger images, if you allow it. |
 
-<p align="center">
-  <img src="docs/img/print-en.png" width="860" alt="Selection over a chart with a red arrow, rectangle and text, and the toolbar beside it">
-</p>
-
-After selecting, you can adjust the edges and annotate: pencil, line, arrow, rectangle, highlighter and text, in eight colors, with undo. Copying is still just Enter.
-
-## The right colors in HDR
-
-With HDR on, many capture tools produce washed-out screenshots because they read the screen through the old Windows format. Trailshot captures the full HDR image and converts it for the screenshot using your monitor's white level. The result looks just like what you see, even on top of full-screen games.
-
-## Video and GIF
-
-<p align="center">
-  <img src="docs/img/gravando-en.png" width="860" alt="Region outlined in red with the recording bar: time, computer sound, microphone, pause and stop">
-</p>
-
-- **MP4 video** (H.264 or HEVC) using your graphics card's hardware encoder, with computer sound and microphone. Both can be turned on and off while recording.
-- **Pick the microphone** in Settings, in the tray icon menu or by right-clicking the microphone on the recording bar. You can switch in the middle of a recording.
-- **GIF** with colors picked frame by frame; each frame only stores what changed, so files stay small.
-- Record a region, a window (followed if you move it) or the full screen. Recording spans monitors and pauses by itself if the recorded window is minimized.
-
-## New: let AI agents use Trailshot (MCP)
-
-AI agents like **Claude Code** can now take screenshots and record the screen through Trailshot, with the same correct HDR colors. Ask for something like *"document the sign-up flow with screenshots"*: the agent drives the app with its own tools, captures each step with Trailshot, looks at every image to check it shows what you asked for, retakes what didn't come out right and saves the set, numbered, in a folder.
+### You stay in control
 
 <p align="center">
   <picture>
@@ -66,12 +53,10 @@ AI agents like **Claude Code** can now take screenshots and record the screen th
   </picture>
 </p>
 
-**You stay in control**
-
-- **Off by default.** When it's on, Trailshot only answers your own Windows user, opens no network port and every request needs the access token. Creating a new token cancels the old one at once.
-- **On each use:** do nothing, show a notification, or ask first. Requests show up as Trailshot notices in the corner of the screen, without taking focus from your game.
+- **Off until you turn it on.** Then Trailshot only answers your own Windows user, opens no network port and every request needs your access token. A new token cancels the old one at once.
+- **On each use:** do nothing, show a notification, or ask first. Requests show up in the corner of the screen without taking focus from your game.
 - **Your limits:** the maximum recording length (or no recording at all) and the size of the images sent to the agent.
-- **Changing settings:** the agent can ask for a longer recording or larger images, and you choose whether that's refused, asked or allowed. Turning access on, the token and the notices are never up to the agent.
+- **Settings changes are up to you:** the agent can ask; you choose whether that's refused, asked or allowed. Access and the token are never up to the agent.
 - Trailshot's own notices never show up in your screenshots or recordings.
 
 | | |
@@ -79,20 +64,11 @@ AI agents like **Claude Code** can now take screenshots and record the screen th
 | <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-pedido-claro-en.png"><img src="docs/img/aviso-pedido-escuro-en.png" alt="An AI agent asks for permission to record a video of the Chrome window for 30 s, with Deny and Allow buttons"></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-mudanca-claro-en.png"><img src="docs/img/aviso-mudanca-escuro-en.png" alt="An AI agent asks to raise the recording limit from 1 to 2 minutes and says why"></picture> |
 | **Ask first:** nothing is captured until you click Allow. | **Changing a limit:** the agent says what it needs and why. |
 
-**What the agent can do**
+### Connect your agent
 
-| Tool | What it does |
-|---|---|
-| `capture` | Screenshot of a monitor, a region or a window (even when covered by other windows). Can be saved with a name, in a subfolder. |
-| `record` | MP4 or GIF of a monitor, a region or a window, up to your limit. You see the recording bar and can stop it. |
-| `list_monitors`, `list_windows` | Find what to capture. |
-| `get_settings` | Learn your limits before starting. |
-| `request_settings_change` | Ask for different settings, as described above. |
-
-**Connect an agent**
-
-1. In Trailshot, open Settings → **AI agents** and turn on **Allow AI agents**.
-2. Click **Copy** next to *Agent configuration* and paste it into your MCP client's configuration.
+1. [Install Trailshot](#install). It lives in the tray, next to the clock.
+2. Open Settings → **AI agents** and turn on **Allow AI agents**.
+3. Click **Copy** next to *Agent configuration* and paste it into your MCP client's configuration.
 
 For Claude Code, the same in one command (get the token with **Copy** next to *Access token*):
 
@@ -100,7 +76,31 @@ For Claude Code, the same in one command (get the token with **Copy** next to *A
 claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=YOUR_TOKEN -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
 ```
 
-Trailshot needs to be open, in the tray, while the agent uses it.
+Trailshot needs to be open while the agent uses it.
+
+## And for you: press Print Screen, then paste
+
+<p align="center">
+  <img src="docs/img/demo-en.gif" width="800" alt="Print Screen freezes the screen, a region is selected, an arrow is drawn and the image is copied">
+</p>
+
+The screen freezes, you drag to pick a region and, when you let go, the image is already on the clipboard. Ctrl+V works right away, with no waiting for the app to save anything.
+
+Hover a window, a panel or even a button inside your browser and click: Trailshot selects the whole element. The mouse wheel moves between levels (button, panel, window). Then adjust the edges and annotate with pencil, line, arrow, rectangle, highlighter and text, in eight colors, with undo. Copying is still just Enter.
+
+## Video and GIF
+
+<p align="center">
+  <img src="docs/img/gravando-en.png" width="800" alt="Region outlined in red with the recording bar: time, computer sound, microphone, pause and stop">
+</p>
+
+- **MP4 video** (H.264 or HEVC) using your graphics card's hardware encoder, with computer sound and the microphone you pick. Turn either on or off, or switch microphones, while recording.
+- **GIF** with colors picked frame by frame; each frame only stores what changed, so files stay small.
+- Record a region, a window (followed if you move it) or the full screen. Recording spans monitors and pauses by itself if the recorded window is minimized.
+
+## The right colors in HDR
+
+With HDR on, many capture tools produce washed-out screenshots because they read the screen through the old Windows format. Trailshot captures the full HDR image and converts it using your monitor's white level. The result looks just like what you see, even on top of full-screen games, and your agent gets the same correct colors.
 
 ## Settings
 
@@ -123,11 +123,11 @@ Every change applies right away, with no save button. Shortcuts are configurable
 
 ## Install
 
-1. Download **trailshot-setup-*version*.exe** from the [latest version](https://github.com/lucasndas/trailshot-releases/releases/latest).
+1. Download **[trailshot-setup.exe](https://github.com/lucasndas/trailshot-releases/releases/latest/download/trailshot-setup.exe)** (always the latest version).
 2. Open the installer. It installs just for your user, without asking for an administrator password.
 3. Trailshot lives in the tray, next to the clock. Right-click it to open Settings.
 
-Rather not install? Download **trailshot.exe** from the same page and open it directly.
+Rather not install? Download **trailshot.exe** from the [latest version](https://github.com/lucasndas/trailshot-releases/releases/latest) and open it directly.
 
 **"Windows protected your PC"**: the installer isn't digitally signed yet, so Windows shows this warning the first time. Click *More info* and then *Run anyway*.
 
@@ -135,7 +135,7 @@ Rather not install? Download **trailshot.exe** from the same page and open it di
 
 ## Updates
 
-The installed Trailshot checks for new versions on its own and lets you know with a notification; one click updates and reopens it. After updating, another notification shows what changed, and the What's new page in Settings keeps the history of every version. You can turn the checks off in Settings → General.
+Trailshot checks for new versions on its own and lets you know with a notification; one click updates and reopens it. After updating, another notification shows what changed, and the What's new page in Settings keeps the history of every version. You can turn the checks off in Settings → General.
 
 ## Requirements
 
