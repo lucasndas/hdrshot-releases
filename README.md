@@ -35,10 +35,14 @@ Ask your agent to document a flow, check a UI change or record a bug. It drives 
 
 Many screenshot tools for agents only see web pages. Trailshot captures whatever is on your Windows screen: desktop apps, games, several monitors, HDR.
 
+<p align="center">
+  <img src="docs/img/agente-en.gif" width="800" alt="An AI agent is asked to document how to switch Trailshot to Portuguese, captures each step through Trailshot, checks the images, retakes one where a tooltip covered the option and delivers the screenshot trail with a README">
+</p>
+
 | Tool | What it does |
 |---|---|
-| `capture` | Screenshot of a monitor, a region or a window (even when covered by other windows), with correct HDR colors. Can save it with a name, in a folder, so a documented flow stays in order, draw arrows, boxes, highlights and text on it, and copy it to the clipboard if you allow it. |
-| `annotate` | Mark up a saved screenshot with the same tools you use (arrow, rectangle, highlighter, line, text). Redoing it replaces the previous marks, so the agent can fix a mark that landed in the wrong place. |
+| `capture` | Screenshot of a monitor, a region or a window (even when covered by other windows), with correct HDR colors. Can save it with a name, in a folder, so a documented flow stays in order, draw arrows, boxes, highlights and text on it, blur personal data, and copy it to the clipboard if you allow it. |
+| `annotate` | Mark up a saved screenshot with the same tools you use (arrow, rectangle, highlighter, line, text, blur). Redoing it replaces the previous marks, so the agent can fix a mark that landed in the wrong place. |
 | `record` | MP4 or GIF of a monitor, a region or a window, up to your limit. You see the recording bar and can stop it. |
 | `list_monitors`, `list_windows` | Find what to capture. |
 | `find_elements` | The buttons, fields and links of a window, by name, with their exact position. Annotations can point at an element by name instead of pixels. |
@@ -87,7 +91,15 @@ Trailshot needs to be open while the agent uses it.
 
 The screen freezes, you drag to pick a region and, when you let go, the image is already on the clipboard. Ctrl+V works right away, with no waiting for the app to save anything.
 
-Hover a window, a panel or even a button inside your browser and click: Trailshot selects the whole element. The mouse wheel moves between levels (button, panel, window). Then adjust the edges and annotate with pencil, line, arrow, rectangle, highlighter and text, in eight colors, with undo. Copying is still just Enter.
+Hover a window, a panel or even a button inside your browser and click: Trailshot selects the whole element. The mouse wheel moves between levels (button, panel, window). Then adjust the edges and annotate with pencil, line, arrow, rectangle, highlighter, text and blur, in eight colors, with undo. Copying is still just Enter.
+
+### Hide names, e-mails and phone numbers
+
+<p align="center">
+  <img src="docs/img/borrar-en.gif" width="800" alt="Print Screen on a customer list, the Blur tool goes over the e-mail and phone columns, which turn into a mosaic, and the image is copied">
+</p>
+
+Pick the drop in the toolbar and drag over what shouldn't show: it turns into an unreadable mosaic before the screenshot ever leaves your screen. Your agent can blur too: in a documented flow, it hides personal data before handing over the trail.
 
 ## Video and GIF
 

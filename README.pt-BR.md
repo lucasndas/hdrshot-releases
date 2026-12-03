@@ -35,10 +35,14 @@ Peça ao seu agente para documentar um fluxo, conferir uma mudança na interface
 
 Muitas ferramentas de print para agentes só enxergam páginas da web. O Trailshot captura o que estiver na tela do Windows: programas, jogos, vários monitores, HDR.
 
+<p align="center">
+  <img src="docs/img/agente.gif" width="800" alt="Um agente de IA recebe o pedido de documentar como deixar o Trailshot em inglês, captura cada passo pelo Trailshot, confere as imagens, refaz um print em que uma dica cobria a opção e entrega a trilha de prints com um README">
+</p>
+
 | Ferramenta | O que faz |
 |---|---|
-| `capture` | Print de um monitor, de uma região ou de uma janela (mesmo coberta por outras), com as cores certas no HDR. Pode salvar com nome, numa pasta, para o fluxo documentado ficar em ordem, desenhar setas, retângulos, marca-texto e texto, e copiar para a área de transferência se você deixar. |
-| `annotate` | Anota um print salvo com as mesmas ferramentas que você usa (seta, retângulo, marca-texto, linha, texto). Anotar de novo troca as marcas anteriores, então o agente corrige uma marca que caiu no lugar errado. |
+| `capture` | Print de um monitor, de uma região ou de uma janela (mesmo coberta por outras), com as cores certas no HDR. Pode salvar com nome, numa pasta, para o fluxo documentado ficar em ordem, desenhar setas, retângulos, marca-texto e texto, borrar dados pessoais e copiar para a área de transferência se você deixar. |
+| `annotate` | Anota um print salvo com as mesmas ferramentas que você usa (seta, retângulo, marca-texto, linha, texto, borrar). Anotar de novo troca as marcas anteriores, então o agente corrige uma marca que caiu no lugar errado. |
 | `record` | MP4 ou GIF de um monitor, de uma região ou de uma janela, até o seu limite. Você vê a barra de gravação e pode parar. |
 | `list_monitors`, `list_windows` | Encontrar o que capturar. |
 | `find_elements` | Os botões, campos e links de uma janela, pelo nome, com a posição exata. As anotações podem apontar para um elemento pelo nome em vez de pixels. |
@@ -87,7 +91,15 @@ O Trailshot precisa estar aberto enquanto o agente usa.
 
 A tela congela, você arrasta para escolher a região e, ao soltar, a imagem já está na área de transferência. O Ctrl+V funciona na hora, sem esperar o programa salvar nada.
 
-Passe o mouse sobre uma janela, um painel ou até um botão dentro do navegador e clique: o Trailshot seleciona o elemento inteiro. A roda do mouse sobe e desce entre os níveis (botão, painel, janela). Depois dá para ajustar as bordas e anotar com lápis, linha, seta, retângulo, marca-texto e texto, em oito cores, com desfazer. Copiar continua sendo um Enter.
+Passe o mouse sobre uma janela, um painel ou até um botão dentro do navegador e clique: o Trailshot seleciona o elemento inteiro. A roda do mouse sobe e desce entre os níveis (botão, painel, janela). Depois dá para ajustar as bordas e anotar com lápis, linha, seta, retângulo, marca-texto, texto e borrar, em oito cores, com desfazer. Copiar continua sendo um Enter.
+
+### Esconda nomes, e-mails e telefones
+
+<p align="center">
+  <img src="docs/img/borrar.gif" width="800" alt="Print Screen numa lista de clientes, a ferramenta Borrar passa por cima das colunas de e-mail e telefone, que viram um mosaico, e a imagem é copiada">
+</p>
+
+Escolha a gota na barra e arraste por cima do que não pode aparecer: vira um mosaico que não dá para ler, antes de o print sair da sua tela. O agente também borra: num fluxo documentado, ele esconde os dados pessoais antes de entregar a trilha.
 
 ## Vídeo e GIF
 
