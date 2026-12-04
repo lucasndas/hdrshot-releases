@@ -71,16 +71,16 @@ Many screenshot tools for agents only see web pages. Trailshot captures whatever
 ## Connect your agent
 
 1. [Install Trailshot](#install) and keep it open: it lives in the tray, by the clock.
-2. In Settings, **AI agents**, turn on **Allow AI agents** and copy the **Command** or the **JSON**: both already have your access token and the right path to Trailshot. That lets the agent see the screen; using your apps stays off until you allow it under Agent actions.
+2. In Settings, **AI agents**, turn on **Allow AI agents** and copy the setup for your app (**Claude Code**, **Codex**, **Cursor** or **VS Code**): it already has your access token and the right path to Trailshot. That lets the agent see the screen; using your apps stays off until you allow it under Agent actions.
 3. Paste it where your agent reads MCP servers (see your app below), then start a new chat.
 
-**Claude Code:** paste the **Command** in the terminal. To type it yourself (PowerShell):
+**Claude Code:** click **Claude Code** in Trailshot and paste it in the terminal. To type it yourself (PowerShell):
 
 ```powershell
 claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=YOUR_TOKEN -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
 ```
 
-**Cursor and Claude Desktop:** paste Trailshot's **JSON** into the app's MCP file: in Cursor, `~/.cursor/mcp.json` (Settings, MCP); in Claude Desktop, Settings, Developer, Edit Config. It looks like this:
+**Cursor and Claude Desktop:** click **Cursor** in Trailshot and paste it into the app's MCP file: in Cursor, `~/.cursor/mcp.json` (Settings, MCP); in Claude Desktop, Settings, Developer, Edit Config. It looks like this:
 
 ```json
 {
@@ -94,7 +94,7 @@ claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=YOUR_TOKEN -- "$env:
 }
 ```
 
-**VS Code:** in `mcp.json`, the same JSON with `servers` instead of `mcpServers`, plus `"type": "stdio"`:
+**VS Code:** click **VS Code** in Trailshot and paste it into `mcp.json` (it uses `servers` instead of `mcpServers`, plus `"type": "stdio"`):
 
 ```json
 {
@@ -109,21 +109,21 @@ claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=YOUR_TOKEN -- "$env:
 }
 ```
 
-**Codex:** in the terminal (PowerShell):
+**Codex:** click **Codex** in Trailshot and paste it in the terminal (PowerShell):
 
 ```powershell
 codex mcp add trailshot --env TRAILSHOT_TOKEN=YOUR_TOKEN -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
 ```
 
-Writing it by hand, replace `YOUR_TOKEN` with your access token (Copy, next to Access token) and, in the JSON, `YOUR_USER` with your Windows user folder. Easiest is to paste Trailshot's own Command or JSON, which come ready. Trailshot runs as a local stdio MCP server: no network port. Keep the token in your user-level settings, not in a project file you commit; if it leaks, click **New token** in Settings.
+Writing it by hand, replace `YOUR_TOKEN` with your access token (Copy, next to Access token) and, in the JSON, `YOUR_USER` with your Windows user folder. Easiest is to paste what Trailshot copies, which comes ready. Trailshot runs as a local stdio MCP server: no network port. Keep the token in your user-level settings, not in a project file you commit; if it leaks, click **New token** in Settings.
 
 <details>
 <summary><b>Not connecting?</b></summary>
 
 - **The agent has no Trailshot tools?** Start a new chat: agents read their MCP servers when a chat starts. In Claude Code, `claude mcp list` shows whether it's connected.
 - **The agent says it can't reach Trailshot?** Check that Trailshot is open (its icon by the clock) and that Allow AI agents is on: when it's off, nothing is listening.
-- **A notice in the corner says the token is wrong?** You made a new token: copy the Command or the JSON again.
-- **Using the portable `trailshot.exe`?** Use the Command or JSON copied by Trailshot itself: it has the right path.
+- **A notice in the corner says the token is wrong?** You made a new token: copy your app's setup again.
+- **Using the portable `trailshot.exe`?** Use the setup copied by Trailshot itself: it has the right path.
 - **It works on the PC but not from WSL, a container or another machine?** Trailshot only answers programs running as your Windows user on the same PC. Run the agent on the Windows side.
 - **None of this helped?** [Open an issue](https://github.com/lucasndas/trailshot-releases/issues) or write to hello@trailshot.app with what you see.
 
@@ -157,7 +157,8 @@ Every image result says how its pixels map to screen coordinates.
 </p>
 
 - **Off until you turn it on.** Then Trailshot only answers your own Windows user, opens no network port and every request needs your access token. A new token cancels the old one at once.
-- **Screenshots and recordings:** ask first, show a notice, or silently. Requests show up in the corner of the screen without taking focus from your game, and Trailshot's own notices never show up in your screenshots or recordings.
+- **Always visible:** while an agent uses Trailshot, an indicator at the top of the screen says which one and the last thing it did, blue while it only sees the screen and amber while it acts. Its Stop button stops the agent's actions, or turns agent access off if it was only looking.
+- **Screenshots and recordings:** ask first, or just show them in the indicator. Requests show up in the corner of the screen without taking focus from your game, and neither the indicator nor the notices ever show up in your screenshots or recordings.
 - **Your limits:** the maximum recording length (or no recording at all) and the size of the images sent to the agent.
 - **Settings changes are up to you:** the agent can ask; you choose whether that's refused, asked or allowed. Access and the token are never up to the agent.
 - **Where your screenshots go:** Trailshot itself sends nothing anywhere. Images go only to the agent you connected, and from it to its AI provider, so use blur, a smaller image size or *Ask* for sensitive screens. Update checks only contact GitHub and can be turned off.
@@ -194,6 +195,15 @@ Every image result says how its pixels map to screen coordinates.
 - **Never types passwords.** Password fields are always refused, even with everything allowed.
 - **Real mouse and keyboard** stays off unless you turn it on, for apps without accessible controls; then the agent does move your mouse.
 - **Stops at once:** Ctrl+Shift+F12, a click on the tray icon (amber while the agent acts), or the notice's *Stop* button.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/indicador-agindo-claro-en.png">
+    <img src="docs/img/indicador-agindo-escuro-en.png" width="560" alt="The indicator at the top of the screen: “Claude Code is acting”, “Click “Save” in Notepad · just now”, with a Stop button and a small arrow to collapse it">
+  </picture>
+  <br>
+  <sub><b>While an agent uses Trailshot:</b> who, and the last thing it did. Stop is one click; the small arrow tucks it away.</sub>
+</p>
 
 More in [How agent access is protected](https://trailshot.app/security/#agents).
 

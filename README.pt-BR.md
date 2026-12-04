@@ -71,16 +71,16 @@ Muitas ferramentas de print para agentes só enxergam páginas da web. O Trailsh
 ## Conectar o seu agente
 
 1. [Instale o Trailshot](#instalacao) e deixe ele aberto: ele fica na bandeja, perto do relógio.
-2. Em Configurações, **Agentes de IA**, ligue **Permitir agentes de IA** e copie o **Comando** ou o **JSON**: os dois já vêm com a sua chave de acesso e o caminho certo do Trailshot. Isso deixa o agente ver a tela; usar os programas continua desligado até você permitir em Ações do agente.
+2. Em Configurações, **Agentes de IA**, ligue **Permitir agentes de IA** e copie a configuração do seu programa (**Claude Code**, **Codex**, **Cursor** ou **VS Code**): ela já vem com a sua chave de acesso e o caminho certo do Trailshot. Isso deixa o agente ver a tela; usar os programas continua desligado até você permitir em Ações do agente.
 3. Cole onde o seu agente lê os servidores MCP (veja o seu programa abaixo) e abra uma conversa nova.
 
-**Claude Code:** cole o **Comando** no terminal. Para digitar à mão (PowerShell):
+**Claude Code:** clique em **Claude Code** no Trailshot e cole no terminal. Para digitar à mão (PowerShell):
 
 ```powershell
 claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=SUA_CHAVE -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
 ```
 
-**Cursor e Claude Desktop:** cole o **JSON** do Trailshot no arquivo de MCP do programa: no Cursor, `~/.cursor/mcp.json` (Configurações, MCP); no Claude Desktop, Configurações, Desenvolvedor, Editar configuração. Ele tem este formato:
+**Cursor e Claude Desktop:** clique em **Cursor** no Trailshot e cole no arquivo de MCP do programa: no Cursor, `~/.cursor/mcp.json` (Configurações, MCP); no Claude Desktop, Configurações, Desenvolvedor, Editar configuração. Ele tem este formato:
 
 ```json
 {
@@ -94,7 +94,7 @@ claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=SUA_CHAVE -- "$env:L
 }
 ```
 
-**VS Code:** no `mcp.json`, o mesmo JSON com `servers` no lugar de `mcpServers` e `"type": "stdio"`:
+**VS Code:** clique em **VS Code** no Trailshot e cole no `mcp.json` (ele usa `servers` no lugar de `mcpServers` e `"type": "stdio"`):
 
 ```json
 {
@@ -109,21 +109,21 @@ claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=SUA_CHAVE -- "$env:L
 }
 ```
 
-**Codex:** no terminal (PowerShell):
+**Codex:** clique em **Codex** no Trailshot e cole no terminal (PowerShell):
 
 ```powershell
 codex mcp add trailshot --env TRAILSHOT_TOKEN=SUA_CHAVE -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
 ```
 
-Escrevendo à mão, troque `SUA_CHAVE` pela sua chave de acesso (Copiar, ao lado de Chave de acesso) e, no JSON, `SEU_USUARIO` pela pasta do seu usuário do Windows. O mais fácil é colar o Comando ou o JSON do próprio Trailshot, que já vêm prontos. O Trailshot funciona como servidor MCP local via stdio: sem porta de rede. Guarde a chave nas configurações do seu usuário, não num arquivo de projeto que vai para o git; se ela vazar, clique em **Gerar nova** nas Configurações.
+Escrevendo à mão, troque `SUA_CHAVE` pela sua chave de acesso (Copiar, ao lado de Chave de acesso) e, no JSON, `SEU_USUARIO` pela pasta do seu usuário do Windows. O mais fácil é colar o que o Trailshot copia, que já vem pronto. O Trailshot funciona como servidor MCP local via stdio: sem porta de rede. Guarde a chave nas configurações do seu usuário, não num arquivo de projeto que vai para o git; se ela vazar, clique em **Gerar nova** nas Configurações.
 
 <details>
 <summary><b>Não conecta?</b></summary>
 
 - **O agente não tem as ferramentas do Trailshot?** Abra uma conversa nova: os agentes leem os servidores MCP quando a conversa começa. No Claude Code, `claude mcp list` mostra se ele está conectado.
 - **O agente diz que não consegue falar com o Trailshot?** Confira se o Trailshot está aberto (o ícone perto do relógio) e se Permitir agentes de IA está ligado: desligado, nada fica escutando.
-- **Um aviso no canto diz que a chave está errada?** Você gerou uma chave nova: copie o Comando ou o JSON de novo.
-- **Usa o `trailshot.exe` sem instalar?** Use o Comando ou o JSON copiado pelo próprio Trailshot: ele tem o caminho certo.
+- **Um aviso no canto diz que a chave está errada?** Você gerou uma chave nova: copie a configuração do seu programa de novo.
+- **Usa o `trailshot.exe` sem instalar?** Use a configuração copiada pelo próprio Trailshot: ela tem o caminho certo.
 - **Funciona no PC, mas não no WSL, num contêiner ou em outro computador?** O Trailshot só atende programas do seu usuário do Windows no mesmo PC. Rode o agente pelo lado do Windows.
 - **Nada disso resolveu?** [Abra um problema no GitHub](https://github.com/lucasndas/trailshot-releases/issues) ou escreva para hello@trailshot.app, contando o que aparece.
 
@@ -157,7 +157,8 @@ Toda imagem devolvida diz como os pixels dela correspondem às coordenadas da te
 </p>
 
 - **Desligado até você ligar.** Ligado, o Trailshot só atende o seu próprio usuário do Windows, não abre porta de rede e todo pedido precisa da sua chave de acesso. Uma chave nova cancela a antiga na hora.
-- **Prints e gravações:** perguntar antes, mostrar um aviso ou sem aviso. Os pedidos aparecem no canto da tela sem tirar o foco do seu jogo, e os avisos do próprio Trailshot nunca aparecem nos seus prints nem nas gravações.
+- **Sempre à vista:** enquanto um agente usa o Trailshot, um indicador no alto da tela diz qual e a última coisa que ele fez, azul quando ele só vê a tela e âmbar quando age. O botão Parar para as ações do agente, ou desliga o acesso de agentes se ele só estava olhando.
+- **Prints e gravações:** perguntar antes ou só mostrar no indicador. Os pedidos aparecem no canto da tela sem tirar o foco do seu jogo, e nem o indicador nem os avisos aparecem nos seus prints ou gravações.
 - **Os seus limites:** o tempo máximo de gravação (ou nenhuma gravação) e o tamanho das imagens enviadas ao agente.
 - **Mudar configurações é com você:** o agente pode pedir; você escolhe se é recusado, perguntado ou permitido. O acesso e a chave nunca ficam por conta do agente.
 - **Para onde vão os seus prints:** o Trailshot não manda nada para lugar nenhum. As imagens vão só para o agente que você conectou e, dele, para o provedor de IA dele; para telas sensíveis, use borrar, uma imagem menor ou *Perguntar*. A busca por atualizações só fala com o GitHub e pode ser desligada.
@@ -194,6 +195,15 @@ Toda imagem devolvida diz como os pixels dela correspondem às coordenadas da te
 - **Nunca digita senhas.** Campos de senha são sempre recusados, mesmo com tudo permitido.
 - **Mouse e teclado de verdade** fica desligado a não ser que você ligue, para programas sem controles acessíveis; aí o agente move o seu mouse.
 - **Para na hora:** Ctrl+Shift+F12, um clique no ícone perto do relógio (âmbar enquanto o agente age) ou o botão *Parar* do aviso.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/indicador-agindo-claro.png">
+    <img src="docs/img/indicador-agindo-escuro.png" width="560" alt="O indicador no alto da tela: “Claude Code está agindo”, “Clicar em “Salvar” no Bloco de Notas · agora”, com o botão Parar e uma setinha para recolher">
+  </picture>
+  <br>
+  <sub><b>Enquanto um agente usa o Trailshot:</b> quem é e a última coisa que fez. Parar fica a um clique; a setinha recolhe.</sub>
+</p>
 
 Mais em [Como o acesso de agentes é protegido](https://trailshot.app/pt/seguranca/#agentes).
 
