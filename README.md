@@ -9,7 +9,8 @@
 </p>
 
 <p align="center">
-  The screenshot and screen recording tool for Windows that your AI agent can use.
+  <b>Ask, and your AI agent documents it.</b><br>
+  Finished a flow, a new screen or a release? Ask your AI agent. It uses the apps on Windows, marks what matters and hands you screenshots, GIFs, videos and a README.
 </p>
 
 <p align="center">
@@ -24,50 +25,68 @@
   <a href="https://github.com/lucasndas/trailshot-releases/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/lucasndas/trailshot-releases?label=latest&color=1968c8"></a>
 </p>
 
-Agents like Claude Code and Cursor use Trailshot through its MCP server (the standard way AI agents plug into tools). They capture any app, check every image against what you asked for, leave you a trail of screenshots and, if you allow it, operate the app themselves. For you, there's instant Print Screen, correct HDR colors, video and GIF.
+Works with **Claude Code, Cursor, VS Code, Claude Desktop, Codex** and other apps that support MCP, the open standard agents use to call tools. For you, there's instant Print Screen, correct HDR colors, video and GIF.
 
 **Free** for Windows 10 and 11 (64-bit). No account, no telemetry. Closed source: this repository holds the installers and release notes.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/img/trilha-claro-en.png">
-    <img src="docs/img/trilha-escuro-en.png" width="560" alt="Example: asked to document how to switch Trailshot to Portuguese, the agent saves 01-open-settings.png and 02-general-page.png, notices a tooltip covering the option in 03-pick-portuguese.png and retakes it, checks each image and saves the set with a README">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/01-open-general-escuro-recorte.png">
+    <img src="docs/img/01-open-general-recorte.png" width="820" alt="Crop of a screenshot handed over by the agent: in Trailshot's Settings, a red box on General, an arrow and the label “1. Open General”; the folder path, which had the user name, is blurred">
   </picture>
+  <br>
+  <sub>Crop of a screenshot the agent handed over in a real session (Claude Code, December 3, 2026), <code>01-open-general.png</code>.</sub>
 </p>
 
-## Built for AI agents
+## What your agent hands you
 
-Ask your agent to document a flow, check a UI change or record a bug. It gets the app into the right state (with its own tools, or through Trailshot if you let it act) and uses Trailshot to see the result: it captures each step, looks at every image to check it shows what you asked for, retakes what didn't come out right and saves the set, numbered, in a folder.
+You just ask. The agent opens the app, gets to each step and captures it. It marks the button or field that matters, records a GIF or a video of what moves and writes the README. Before moving on, it looks at every image: if something covers the button or a mark lands in the wrong place, it notices and fixes it.
 
-Many screenshot tools for agents only see web pages. Trailshot captures whatever is on your Windows screen: desktop apps, games, several monitors, HDR.
+**A real session with Claude Code, December 3, 2026.** You: *"Document how to switch Trailshot to Portuguese, with marked screenshots and a GIF of the clicks."*
+
+1. `01-open-general.png`: box and arrow on General; the folder path, which had the user name, blurred. Checked.
+2. `02-pick-portugues.png` and `02-general-and-portugues.gif`: box around Português, and both clicks recorded with the agent's cursor. Its note overlapped the page subtitle: the agent saw it and moved it. Checked.
+3. `03-in-portuguese.png`: the screen already in Portuguese, with Português marked. Checked.
+
+Saved in `Pictures\Trailshot\trailshot-in-portuguese\` with a `README.md`.
 
 <p align="center">
   <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/img/agente-claro-en.gif">
-  <img src="docs/img/agente-en.gif" width="800" alt="An AI agent is asked to document how to switch Trailshot to Portuguese, captures each step through Trailshot, checks the images, retakes one where a tooltip covered the option and delivers the screenshot trail with a README">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/02-general-and-portugues-escuro.gif">
+    <img src="docs/img/02-general-and-portugues.gif" width="820" alt="Recording made by the agent: in Trailshot's Settings, its cursor moves to General with the narration “click General”, then to Português, and the whole screen switches to Portuguese">
   </picture>
+  <br>
+  <sub>The GIF from that session, recorded by the agent itself with Trailshot: the cursor and narration are its own.</sub>
 </p>
+
+**Ask in your own words:**
+
+- **A release:** *"Show what changed in this release, with a marked screenshot of each new screen."*
+- **A how-to for a flow:** *"Write the step-by-step for issuing an invoice, with a GIF of the end."*
+- **A bug:** *"Record a video of the error happening and mark where it shows up."*
+- **A pull request:** *"Take a before and after of the login screen and put them in the PR."*
+
+Many screenshot tools for agents only see web pages. Trailshot captures whatever is on your Windows screen: desktop apps, games, several monitors.
 
 ## Connect your agent
 
-1. [Install Trailshot](#install) and keep it open: it lives in the tray, next to the clock.
-2. Open Settings → **AI agents** and turn on **Allow AI agents**.
-3. Under *Connect an agent*, click **Command** (Claude Code) or **JSON** (Cursor, VS Code, Claude Desktop and others). Both already include your access token and the path to Trailshot.
-4. Claude Code: paste the command in a terminal. Others: paste the JSON into the app's MCP settings. Then start a new chat with the agent.
+1. [Install Trailshot](#install) and keep it open: it lives in the tray, by the clock.
+2. In Settings, **AI agents**, turn on **Allow AI agents** and copy the **Command** or the **JSON**: both already have your access token and the right path to Trailshot. That lets the agent see the screen; using your apps stays off until you allow it under Agent actions.
+3. Paste it where your agent reads MCP servers (see your app below), then start a new chat.
 
-The Command is a stdio MCP server, with no network port (Trailshot fills in your token and path):
+**Claude Code:** paste the **Command** in the terminal. To type it yourself (PowerShell):
 
 ```powershell
-claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=YOUR_TOKEN -- "C:\Users\you\AppData\Local\Programs\Trailshot\trailshot.exe" --mcp
+claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=YOUR_TOKEN -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
 ```
 
-The JSON has this shape:
+**Cursor and Claude Desktop:** paste Trailshot's **JSON** into the app's MCP file: in Cursor, `~/.cursor/mcp.json` (Settings, MCP); in Claude Desktop, Settings, Developer, Edit Config. It looks like this:
 
 ```json
 {
   "mcpServers": {
     "trailshot": {
-      "command": "C:\\Users\\you\\AppData\\Local\\Programs\\Trailshot\\trailshot.exe",
+      "command": "C:\\Users\\YOUR_USER\\AppData\\Local\\Programs\\Trailshot\\trailshot.exe",
       "args": ["--mcp"],
       "env": { "TRAILSHOT_TOKEN": "YOUR_TOKEN" }
     }
@@ -75,17 +94,38 @@ The JSON has this shape:
 }
 ```
 
-Put it in your user-level MCP settings, not in a project file you commit. If a token leaks, click **New token** in Settings.
+**VS Code:** in `mcp.json`, the same JSON with `servers` instead of `mcpServers`, plus `"type": "stdio"`:
+
+```json
+{
+  "servers": {
+    "trailshot": {
+      "type": "stdio",
+      "command": "C:\\Users\\YOUR_USER\\AppData\\Local\\Programs\\Trailshot\\trailshot.exe",
+      "args": ["--mcp"],
+      "env": { "TRAILSHOT_TOKEN": "YOUR_TOKEN" }
+    }
+  }
+}
+```
+
+**Codex:** in the terminal (PowerShell):
+
+```powershell
+codex mcp add trailshot --env TRAILSHOT_TOKEN=YOUR_TOKEN -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
+```
+
+Writing it by hand, replace `YOUR_TOKEN` with your access token (Copy, next to Access token) and, in the JSON, `YOUR_USER` with your Windows user folder. Easiest is to paste Trailshot's own Command or JSON, which come ready. Trailshot runs as a local stdio MCP server: no network port. Keep the token in your user-level settings, not in a project file you commit; if it leaks, click **New token** in Settings.
 
 <details>
 <summary><b>Not connecting?</b></summary>
 
-- **Is Trailshot open?** Its icon needs to be by the clock while the agent uses it.
-- **Is Allow AI agents on?** When it's off, nothing is listening.
-- **Made a new token?** Copy the Command or the JSON again. A wrong token waits a few seconds and shows a notice in the corner of the screen.
+- **The agent has no Trailshot tools?** Start a new chat: agents read their MCP servers when a chat starts. In Claude Code, `claude mcp list` shows whether it's connected.
+- **The agent says it can't reach Trailshot?** Check that Trailshot is open (its icon by the clock) and that Allow AI agents is on: when it's off, nothing is listening.
+- **A notice in the corner says the token is wrong?** You made a new token: copy the Command or the JSON again.
 - **Using the portable `trailshot.exe`?** Use the Command or JSON copied by Trailshot itself: it has the right path.
-- **Agent running in WSL, a container or another machine?** Trailshot only answers programs running as your Windows user on the same PC. Run the agent on the Windows side.
-- **The agent still doesn't see Trailshot?** Start a new chat. In Claude Code, `claude mcp list` shows whether it's connected.
+- **It works on the PC but not from WSL, a container or another machine?** Trailshot only answers programs running as your Windows user on the same PC. Run the agent on the Windows side.
+- **None of this helped?** [Open an issue](https://github.com/lucasndas/trailshot-releases/issues) or write to hello@trailshot.app with what you see.
 
 </details>
 
@@ -95,9 +135,9 @@ Put it in your user-level MCP settings, not in a project file you commit. If a t
 | Tool | What it does |
 |---|---|
 | `capture` | Screenshot of a monitor, a region or a window (even when covered by other windows), with correct HDR colors. Can save it with a name, in a folder, so a documented flow stays in order, draw arrows, boxes, highlights and text on it, blur personal data, and copy it to the clipboard if you allow it. |
-| `annotate` | Mark up a saved screenshot with the same tools you use (arrow, rectangle, highlighter, line, text, blur). Redoing it replaces the previous marks, so the agent can fix a mark that landed in the wrong place. |
-| `record` | MP4 or GIF of a monitor, a region or a window, up to your limit. You see the recording bar and can stop it. |
-| `list_monitors`, `list_windows` | The monitors and open windows, with names and sizes. |
+| `annotate` | Marks up a saved screenshot with the same tools you use (arrow, rectangle, highlighter, line, text, blur). Redoing it replaces the previous marks, so the agent can fix a mark that landed in the wrong place. |
+| `record` | MP4 or GIF of a monitor, a region or a window, up to your limit. It can blur personal data in the video (by element name, following the page as it changes, or by area), and the agent can act while it records: its cursor and narration show in the video. You see the recording bar and can stop it. |
+| `list_monitors`, `list_windows` | The monitors and open windows, with names and sizes (Trailshot's own Settings window included, so the agent can document Trailshot too). |
 | `find_elements` | The buttons, fields and links of a window, by name, with their exact position. Annotations can point at an element by name instead of pixels. |
 | `get_settings` | The limits you set, before it starts. |
 | `request_settings_change` | Ask for a longer recording or larger images, if you allow it. |
@@ -107,7 +147,7 @@ Every image result says how its pixels map to screen coordinates.
 
 </details>
 
-## You stay in control
+## You decide how far it goes
 
 <p align="center">
   <picture>
@@ -117,16 +157,28 @@ Every image result says how its pixels map to screen coordinates.
 </p>
 
 - **Off until you turn it on.** Then Trailshot only answers your own Windows user, opens no network port and every request needs your access token. A new token cancels the old one at once.
-- **Screenshots and recordings:** ask first, show a notice, or silently. Requests show up in the corner of the screen without taking focus from your game.
+- **Screenshots and recordings:** ask first, show a notice, or silently. Requests show up in the corner of the screen without taking focus from your game, and Trailshot's own notices never show up in your screenshots or recordings.
 - **Your limits:** the maximum recording length (or no recording at all) and the size of the images sent to the agent.
 - **Settings changes are up to you:** the agent can ask; you choose whether that's refused, asked or allowed. Access and the token are never up to the agent.
 - **Where your screenshots go:** Trailshot itself sends nothing anywhere. Images go only to the agent you connected, and from it to its AI provider, so use blur, a smaller image size or *Ask* for sensitive screens. Update checks only contact GitHub and can be turned off.
-- Trailshot's own notices never show up in your screenshots or recordings.
 
-| | |
-|---|---|
-| <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-pedido-claro-en.png"><img src="docs/img/aviso-pedido-escuro-en.png" alt="An AI agent asks for permission to record a video of the Chrome window for 30 s, with Deny and Allow buttons and the time left before it denies on its own"></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-mudanca-claro-en.png"><img src="docs/img/aviso-mudanca-escuro-en.png" alt="An AI agent asks to raise the max recording length from 1 to 2 minutes and says why"></picture> |
-| **Ask first:** nothing is captured until you click Allow. | **Changing a limit:** the agent says what it needs and why. |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-pedido-claro-en.png">
+    <img src="docs/img/aviso-pedido-escuro-en.png" width="440" alt="An AI agent asks for permission to record a video of the Chrome window for 30 s, with Deny and Allow buttons and the time left before it denies on its own">
+  </picture>
+  <br>
+  <sub><b>Ask first:</b> nothing is captured until you click Allow.</sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-mudanca-claro-en.png">
+    <img src="docs/img/aviso-mudanca-escuro-en.png" width="440" alt="An AI agent asks to raise the max recording length from 1 to 2 minutes and says why">
+  </picture>
+  <br>
+  <sub><b>Changing a limit:</b> the agent says what it needs and why.</sub>
+</p>
 
 ### When the agent operates your apps
 
@@ -145,37 +197,52 @@ Every image result says how its pixels map to screen coordinates.
 
 More in [How agent access is protected](https://trailshot.app/security/#agents).
 
-## And for you: press Print Screen, then paste
+## And for you: press Print Screen, paste
 
 <p align="center">
-  <img src="docs/img/demo-en.gif" width="800" alt="Print Screen freezes the screen, a region is selected, an arrow is drawn and the image is copied">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/demo-escuro-en.gif">
+    <img src="docs/img/demo-en.gif" width="800" alt="In VS Code, Print Screen freezes the screen, the folder of an agent session is selected, an arrow is drawn to its README and the image is copied">
+  </picture>
 </p>
 
-The screen freezes, you drag to pick a region and, when you let go, the image is already on the clipboard. Ctrl+V works right away, with no waiting for the app to save anything.
+The screen freezes, you drag over what you want and, when you let go, the image is already on the clipboard: Ctrl+V works right away. A whole 3440×1440 screen goes in 16 ms (measured).
 
-Hover a window, a panel or even a button inside your browser and click: Trailshot selects the whole element. The mouse wheel moves between levels (button, panel, window). Then adjust the edges and annotate with pencil, line, arrow, rectangle, highlighter, text and blur, in eight colors, with undo. Copying is still just Enter.
+Hover a window, a panel or even a button inside your browser and click: Trailshot selects exactly that. The mouse wheel moves between levels (button, panel, window). Then adjust the edges and mark it up with pencil, line, arrow, rectangle, highlighter, text and blur, in eight colors, with undo. Copying is still just Enter.
 
 ### Hide names, emails and phone numbers
 
 <p align="center">
-  <img src="docs/img/borrar-en.gif" width="800" alt="Print Screen on a customer list, the Blur tool goes over the email and phone columns, which become unreadable, and the image is copied">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/borrar-escuro-en.gif">
+    <img src="docs/img/borrar-en.gif" width="800" alt="Print Screen on a sample customer list, the Blur tool goes over the email and phone columns, which become unreadable, and the image is copied">
+  </picture>
 </p>
 
-Pick **Blur** (the drop icon) in the toolbar and drag over what shouldn't show: it becomes unreadable before the screenshot ever leaves your screen. Your agent can blur too: in a documented flow, it hides personal data before handing over the trail.
+Pick **Blur** (the drop icon) in the toolbar and drag over what shouldn't show: it becomes unreadable before the screenshot ever leaves your screen (the list above is a sample). Your agent blurs too, in screenshots and in recordings: in a documented flow, it hides personal data before handing over the trail.
 
 ## Video and GIF
 
 <p align="center">
-  <img src="docs/img/gravando-en.png" width="800" alt="Region outlined in red with the recording bar: time, computer sound, microphone, pause and stop">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/gravando-escuro-en.png">
+    <img src="docs/img/gravando-en.png" width="800" alt="A region outlined in red with the recording bar: time, computer sound, microphone, pause and stop">
+  </picture>
 </p>
 
 - **MP4 video** (H.264 or HEVC) using your graphics card's hardware encoder, with computer sound and the microphone you pick. Turn either on or off, or switch microphones, while recording.
 - **GIF** with colors picked frame by frame; each frame only stores what changed, so files stay small.
 - Record a region, a window (followed if you move it) or the full screen. Recording spans monitors and pauses by itself if the recorded window is minimized.
 
-## The right colors in HDR
+## The right colors, even with HDR on
 
-With HDR on, many capture tools produce washed-out screenshots because they read the screen through the older SDR capture path (GDI). Trailshot captures the full HDR image and converts it using your monitor's white level. The result looks just like what you see, even on top of full-screen games, and your agent gets the same correct colors.
+| Regular screenshot | Trailshot |
+|---|---|
+| <img src="docs/img/hdr-antigo.jpg" alt="The HDR photo captured the regular way: the sky and the sun blow out and the colors shift"> | <img src="docs/img/hdr-trailshot.jpg" alt="The same HDR photo captured by Trailshot: the sky and the sun look as they do on screen"> |
+
+Many capture tools read the screen through the older Windows path: with HDR on, the sky and the sun blow out and colors shift. Trailshot captures the full image and converts it with your monitor's white level. The screenshot looks like what you see, in photos, videos and games, and your agent gets the same colors.
+
+<sub>The same HDR photo, on the same monitor, captured both ways. Photo: Spruit Sunrise by Greg Zaal (Poly Haven, public domain).</sub>
 
 ## Settings and shortcuts
 
@@ -194,13 +261,15 @@ Every change applies right away, with no save button. Shortcuts are configurable
 
 1. Download **[trailshot-setup.exe](https://github.com/lucasndas/trailshot-releases/releases/latest/download/trailshot-setup.exe)** (always the latest version).
 2. Open the installer. It installs just for your user, without asking for an administrator password.
-3. Trailshot lives in the tray, next to the clock. Right-click it to open Settings.
+3. Trailshot lives in the tray, by the clock. Right-click it to open Settings.
 
 Next: [connect your agent](#connect-your-agent).
 
 Rather not install? Download **trailshot.exe** from the [latest version](https://github.com/lucasndas/trailshot-releases/releases/latest) and open it directly (agent actions need the installer, which brings the agent-desktop component).
 
-**"Windows protected your PC"**: the installer isn't digitally signed yet, so Windows shows this warning the first time. Click *More info* and then *Run anyway*. To check your download, compare it with `SHA256SUMS.txt` in the [release](https://github.com/lucasndas/trailshot-releases/releases/latest): `Get-FileHash trailshot-setup.exe` in PowerShell.
+**"Windows protected your PC"**: that's SmartScreen; the installer isn't digitally signed yet, so Windows shows this warning the first time. Click *More info* and then *Run anyway*.
+
+**To check your download**, get `SHA256SUMS.txt` from the same [release](https://github.com/lucasndas/trailshot-releases/releases/latest), then in PowerShell, in the download folder, run `Get-FileHash .\trailshot-setup.exe`. The `Hash` it shows must match the line for `trailshot-setup.exe` in `SHA256SUMS.txt` (upper or lower case doesn't matter).
 
 **Does Print Screen open the Snipping Tool?** On the General page in Settings, Trailshot shows a warning and fixes it in one click.
 
@@ -217,7 +286,7 @@ Windows 10 or 11, 64-bit. On "N" editions of Windows, video recording needs the 
 ## Support, privacy and terms
 
 - Found a bug or have an idea? [Open an issue](https://github.com/lucasndas/trailshot-releases/issues).
-- Security problem? See [how to report it privately](https://trailshot.app/security/).
+- Anything private, or a security problem? Write to hello@trailshot.app (for security, with "Security" in the subject; [details](https://trailshot.app/security/)).
 - [Privacy policy](https://trailshot.app/privacy/) and [terms of use](https://trailshot.app/terms/).
 
 ## Licenses

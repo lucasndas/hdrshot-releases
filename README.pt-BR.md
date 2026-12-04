@@ -9,7 +9,8 @@
 </p>
 
 <p align="center">
-  A ferramenta de print e gravação de tela para Windows que o seu agente de IA usa.
+  <b>Peça e o seu agente de IA documenta.</b><br>
+  Terminou um fluxo, uma tela nova ou uma entrega? Peça ao seu agente de IA. Ele usa os programas no Windows, marca o que importa e entrega prints, GIFs, vídeos e um README.
 </p>
 
 <p align="center">
@@ -21,55 +22,71 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lucasndas/trailshot-releases/releases/latest"><img alt="Versão mais recente" src="https://img.shields.io/github/v/release/lucasndas/trailshot-releases?label=vers%C3%A3o&color=1968c8"></a>
+  <a href="https://github.com/lucasndas/trailshot-releases/releases/latest"><img alt="Versão mais recente" src="https://img.shields.io/github/v/release/lucasndas/trailshot-releases?label=mais%20recente&color=1968c8"></a>
 </p>
 
-Agentes como o Claude Code e o Cursor usam o Trailshot pelo servidor MCP dele (o jeito padrão de um agente de IA usar ferramentas). Eles capturam qualquer programa, conferem cada imagem contra o que você pediu, deixam uma trilha de prints e, se você permitir, usam o próprio programa. Para você: Print Screen instantâneo, cores certas no HDR, vídeo e GIF.
+Funciona com **Claude Code, Cursor, VS Code, Claude Desktop, Codex** e outros programas compatíveis com MCP, o padrão aberto que os agentes usam para chamar ferramentas. Para você: Print Screen instantâneo, cores certas no HDR, vídeo e GIF.
 
 **Grátis** para Windows 10 e 11 (64 bits). Sem conta e sem telemetria. Código fechado: este repositório guarda os instaladores e as notas das versões.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/img/trilha-claro.png">
-    <img src="docs/img/trilha-escuro.png" width="560" alt="Exemplo: pedido para documentar como deixar o Trailshot em inglês, o agente salva 01-abrir-configuracoes.png e 02-pagina-geral.png, percebe que uma dica cobria a opção em 03-escolher-ingles.png e refaz, confere cada imagem e salva o conjunto com um README">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/01-abrir-geral-escuro-recorte.png">
+    <img src="docs/img/01-abrir-geral-recorte.png" width="820" alt="Recorte de um print entregue pelo agente: nas Configurações do Trailshot, uma caixa vermelha em Geral, uma seta e a legenda “1. Abra Geral”; o caminho da pasta, que tinha o nome do usuário, borrado">
   </picture>
+  <br>
+  <sub>Recorte de um print entregue pelo agente numa sessão real (Claude Code, 3 de dezembro de 2026), <code>01-abrir-geral.png</code>.</sub>
 </p>
 
-## Feito para agentes de IA
+## O que o seu agente entrega
 
-Peça ao seu agente para documentar um fluxo, conferir uma mudança na tela ou gravar um bug. Ele deixa o programa no ponto certo (com as ferramentas dele, ou pelo próprio Trailshot se você deixar ele agir) e usa o Trailshot para ver o resultado: captura cada passo, olha cada imagem para conferir se mostra o que você pediu, refaz o que não saiu certo e salva o conjunto, numerado, numa pasta.
+Você só pede. O agente abre o programa, chega em cada passo e captura. Ele marca o botão ou o campo que importa, grava um GIF ou um vídeo do que se mexe e escreve o README. Antes de seguir, ele olha cada imagem: se algo cobriu o botão ou uma marca caiu no lugar errado, ele percebe e corrige.
 
-Muitas ferramentas de print para agentes só enxergam páginas da web. O Trailshot captura o que estiver na tela do Windows: programas, jogos, vários monitores, HDR.
+**Sessão real com o Claude Code, em 3 de dezembro de 2026.** Você: *"Documente como deixar o Trailshot em inglês, com prints marcados e um GIF dos cliques."*
+
+1. `01-abrir-geral.png`: caixa e seta em Geral; o caminho da pasta, que tinha o nome do usuário, borrado. A nota dele caiu em cima do borrado: o agente viu e mudou de lugar. Conferido.
+2. `02-escolher-english.png` e `02-geral-e-english.gif`: caixa em English, e os dois cliques gravados com o cursor do agente. Conferido.
+3. `03-em-ingles.png`: a tela já em inglês, com English marcado. Conferido.
+
+Salvo em `Imagens\Trailshot\trailshot-em-ingles\` com um `README.md`.
 
 <p align="center">
   <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/img/agente-claro.gif">
-  <img src="docs/img/agente.gif" width="800" alt="Um agente de IA recebe o pedido de documentar como deixar o Trailshot em inglês, captura cada passo pelo Trailshot, confere as imagens, refaz um print em que uma dica cobria a opção e entrega a trilha de prints com um README">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/02-geral-e-english-escuro.gif">
+    <img src="docs/img/02-geral-e-english.gif" width="820" alt="Gravação feita pelo agente: nas Configurações do Trailshot, o cursor dele vai até Geral com a narração “clicar em Geral”, depois até English, e a tela inteira passa para o inglês">
   </picture>
+  <br>
+  <sub>O GIF dessa sessão, gravado pelo próprio agente com o Trailshot: o cursor e a narração são dele.</sub>
 </p>
 
-<a id="conectar-o-seu-agente"></a>
+**Peça do seu jeito:**
+
+- **Uma entrega:** *"Mostre o que mudou nesta entrega, com um print marcado de cada tela nova."*
+- **O manual de um fluxo:** *"Faça o passo a passo de como emitir uma nota, com um GIF do final."*
+- **Um bug:** *"Grave um vídeo do erro acontecendo e marque onde ele aparece."*
+- **Um pull request:** *"Tire o antes e o depois da tela de login e coloque no PR."*
+
+Muitas ferramentas de print para agentes só enxergam páginas da web. O Trailshot captura o que estiver na tela do Windows: programas, jogos, vários monitores.
 
 ## Conectar o seu agente
 
 1. [Instale o Trailshot](#instalacao) e deixe ele aberto: ele fica na bandeja, perto do relógio.
-2. Abra Configurações → **Agentes de IA** e ligue **Permitir agentes de IA**.
-3. Em *Conectar um agente*, clique em **Comando** (Claude Code) ou **JSON** (Cursor, VS Code, Claude Desktop e outros). Os dois já vêm com a sua chave de acesso e o caminho do Trailshot.
-4. Claude Code: cole o comando num terminal. Os outros: cole o JSON nas configurações de MCP do programa. Depois, abra uma conversa nova no agente.
+2. Em Configurações, **Agentes de IA**, ligue **Permitir agentes de IA** e copie o **Comando** ou o **JSON**: os dois já vêm com a sua chave de acesso e o caminho certo do Trailshot. Isso deixa o agente ver a tela; usar os programas continua desligado até você permitir em Ações do agente.
+3. Cole onde o seu agente lê os servidores MCP (veja o seu programa abaixo) e abra uma conversa nova.
 
-O Comando é um servidor MCP via stdio, sem porta de rede (o Trailshot preenche a chave e o caminho):
+**Claude Code:** cole o **Comando** no terminal. Para digitar à mão (PowerShell):
 
 ```powershell
-claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=SUA_CHAVE -- "C:\Users\voce\AppData\Local\Programs\Trailshot\trailshot.exe" --mcp
+claude mcp add --scope user trailshot --env TRAILSHOT_TOKEN=SUA_CHAVE -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
 ```
 
-O JSON tem este formato:
+**Cursor e Claude Desktop:** cole o **JSON** do Trailshot no arquivo de MCP do programa: no Cursor, `~/.cursor/mcp.json` (Configurações, MCP); no Claude Desktop, Configurações, Desenvolvedor, Editar configuração. Ele tem este formato:
 
 ```json
 {
   "mcpServers": {
     "trailshot": {
-      "command": "C:\\Users\\voce\\AppData\\Local\\Programs\\Trailshot\\trailshot.exe",
+      "command": "C:\\Users\\SEU_USUARIO\\AppData\\Local\\Programs\\Trailshot\\trailshot.exe",
       "args": ["--mcp"],
       "env": { "TRAILSHOT_TOKEN": "SUA_CHAVE" }
     }
@@ -77,17 +94,38 @@ O JSON tem este formato:
 }
 ```
 
-Cole nas configurações de MCP do seu usuário, não num arquivo de projeto que vai para o git. Se a chave vazar, clique em **Gerar nova** nas Configurações.
+**VS Code:** no `mcp.json`, o mesmo JSON com `servers` no lugar de `mcpServers` e `"type": "stdio"`:
+
+```json
+{
+  "servers": {
+    "trailshot": {
+      "type": "stdio",
+      "command": "C:\\Users\\SEU_USUARIO\\AppData\\Local\\Programs\\Trailshot\\trailshot.exe",
+      "args": ["--mcp"],
+      "env": { "TRAILSHOT_TOKEN": "SUA_CHAVE" }
+    }
+  }
+}
+```
+
+**Codex:** no terminal (PowerShell):
+
+```powershell
+codex mcp add trailshot --env TRAILSHOT_TOKEN=SUA_CHAVE -- "$env:LOCALAPPDATA\Programs\Trailshot\trailshot.exe" --mcp
+```
+
+Escrevendo à mão, troque `SUA_CHAVE` pela sua chave de acesso (Copiar, ao lado de Chave de acesso) e, no JSON, `SEU_USUARIO` pela pasta do seu usuário do Windows. O mais fácil é colar o Comando ou o JSON do próprio Trailshot, que já vêm prontos. O Trailshot funciona como servidor MCP local via stdio: sem porta de rede. Guarde a chave nas configurações do seu usuário, não num arquivo de projeto que vai para o git; se ela vazar, clique em **Gerar nova** nas Configurações.
 
 <details>
 <summary><b>Não conecta?</b></summary>
 
-- **O Trailshot está aberto?** O ícone dele precisa estar perto do relógio enquanto o agente usa.
-- **Permitir agentes de IA está ligado?** Desligado, nada fica escutando.
-- **Gerou uma chave nova?** Copie o Comando ou o JSON de novo. Uma chave errada espera alguns segundos e mostra um aviso no canto da tela.
+- **O agente não tem as ferramentas do Trailshot?** Abra uma conversa nova: os agentes leem os servidores MCP quando a conversa começa. No Claude Code, `claude mcp list` mostra se ele está conectado.
+- **O agente diz que não consegue falar com o Trailshot?** Confira se o Trailshot está aberto (o ícone perto do relógio) e se Permitir agentes de IA está ligado: desligado, nada fica escutando.
+- **Um aviso no canto diz que a chave está errada?** Você gerou uma chave nova: copie o Comando ou o JSON de novo.
 - **Usa o `trailshot.exe` sem instalar?** Use o Comando ou o JSON copiado pelo próprio Trailshot: ele tem o caminho certo.
-- **O agente roda no WSL, num contêiner ou em outro computador?** O Trailshot só atende programas do seu usuário do Windows no mesmo PC. Rode o agente pelo lado do Windows.
-- **O agente ainda não vê o Trailshot?** Abra uma conversa nova. No Claude Code, `claude mcp list` mostra se ele está conectado.
+- **Funciona no PC, mas não no WSL, num contêiner ou em outro computador?** O Trailshot só atende programas do seu usuário do Windows no mesmo PC. Rode o agente pelo lado do Windows.
+- **Nada disso resolveu?** [Abra um problema no GitHub](https://github.com/lucasndas/trailshot-releases/issues) ou escreva para hello@trailshot.app, contando o que aparece.
 
 </details>
 
@@ -98,8 +136,8 @@ Cole nas configurações de MCP do seu usuário, não num arquivo de projeto que
 |---|---|
 | `capture` | Print de um monitor, de uma região ou de uma janela (mesmo coberta por outras), com as cores certas no HDR. Pode salvar com nome, numa pasta, para o fluxo documentado ficar em ordem, desenhar setas, retângulos, marca-texto e texto, borrar dados pessoais e copiar para a área de transferência se você deixar. |
 | `annotate` | Anota um print salvo com as mesmas ferramentas que você usa (seta, retângulo, marca-texto, linha, texto e borrar). Anotar de novo troca as marcas anteriores, então o agente corrige uma que caiu no lugar errado. |
-| `record` | MP4 ou GIF de um monitor, de uma região ou de uma janela, até o limite que você definir. Você vê a barra de gravação e pode parar. |
-| `list_monitors`, `list_windows` | Os monitores e as janelas abertas, com nome e tamanho. |
+| `record` | MP4 ou GIF de um monitor, de uma região ou de uma janela, até o limite que você definir. Pode borrar dados pessoais no vídeo (pelo nome do elemento, acompanhando a página quando ela muda, ou por uma área), e o agente pode agir enquanto grava: o cursor e a narração dele aparecem no vídeo. Você vê a barra de gravação e pode parar. |
+| `list_monitors`, `list_windows` | Os monitores e as janelas abertas, com nome e tamanho (inclusive a janela de Configurações do Trailshot, para o agente documentar o próprio Trailshot). |
 | `find_elements` | Os botões, campos e links de uma janela, pelo nome, com a posição exata. As anotações podem apontar para um elemento pelo nome em vez de pixels. |
 | `get_settings` | Os limites que você definiu, antes de começar. |
 | `request_settings_change` | Pedir uma gravação mais longa ou imagens maiores, se você deixar. |
@@ -109,7 +147,7 @@ Toda imagem devolvida diz como os pixels dela correspondem às coordenadas da te
 
 </details>
 
-## Você continua no controle
+## Você decide até onde ele vai
 
 <p align="center">
   <picture>
@@ -119,16 +157,28 @@ Toda imagem devolvida diz como os pixels dela correspondem às coordenadas da te
 </p>
 
 - **Desligado até você ligar.** Ligado, o Trailshot só atende o seu próprio usuário do Windows, não abre porta de rede e todo pedido precisa da sua chave de acesso. Uma chave nova cancela a antiga na hora.
-- **Prints e gravações:** perguntar antes, mostrar um aviso ou sem aviso. Os pedidos aparecem no canto da tela sem tirar o foco do seu jogo.
+- **Prints e gravações:** perguntar antes, mostrar um aviso ou sem aviso. Os pedidos aparecem no canto da tela sem tirar o foco do seu jogo, e os avisos do próprio Trailshot nunca aparecem nos seus prints nem nas gravações.
 - **Os seus limites:** o tempo máximo de gravação (ou nenhuma gravação) e o tamanho das imagens enviadas ao agente.
 - **Mudar configurações é com você:** o agente pode pedir; você escolhe se é recusado, perguntado ou permitido. O acesso e a chave nunca ficam por conta do agente.
 - **Para onde vão os seus prints:** o Trailshot não manda nada para lugar nenhum. As imagens vão só para o agente que você conectou e, dele, para o provedor de IA dele; para telas sensíveis, use borrar, uma imagem menor ou *Perguntar*. A busca por atualizações só fala com o GitHub e pode ser desligada.
-- Os avisos do próprio Trailshot nunca aparecem nos seus prints nem nas gravações.
 
-| | |
-|---|---|
-| <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-pedido-claro.png"><img src="docs/img/aviso-pedido-escuro.png" alt="Um agente de IA pede permissão para gravar vídeo da janela do Chrome por 30 s, com os botões Negar e Permitir e o tempo que falta para negar sozinho"></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-mudanca-claro.png"><img src="docs/img/aviso-mudanca-escuro.png" alt="Um agente de IA pede para aumentar a duração máxima das gravações de 1 para 2 minutos e explica o motivo"></picture> |
-| **Perguntar antes:** nada é capturado até você clicar em Permitir. | **Mudar um limite:** o agente diz o que precisa e por quê. |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-pedido-claro.png">
+    <img src="docs/img/aviso-pedido-escuro.png" width="440" alt="Um agente de IA pede permissão para gravar vídeo da janela do Chrome por 30 s, com os botões Negar e Permitir e o tempo que falta para negar sozinho">
+  </picture>
+  <br>
+  <sub><b>Perguntar antes:</b> nada é capturado até você clicar em Permitir.</sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-mudanca-claro.png">
+    <img src="docs/img/aviso-mudanca-escuro.png" width="440" alt="Um agente de IA pede para aumentar a duração máxima das gravações de 1 para 2 minutos e explica o motivo">
+  </picture>
+  <br>
+  <sub><b>Mudar um limite:</b> o agente diz o que precisa e por quê.</sub>
+</p>
 
 ### Quando o agente usa os seus programas
 
@@ -150,34 +200,49 @@ Mais em [Como o acesso de agentes é protegido](https://trailshot.app/pt/seguran
 ## E para você: aperte Print Screen e cole
 
 <p align="center">
-  <img src="docs/img/demo.gif" width="800" alt="Print Screen congela a tela, a região é selecionada, uma seta é desenhada e a imagem é copiada">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/demo-escuro.gif">
+    <img src="docs/img/demo.gif" width="800" alt="No VS Code, o Print Screen congela a tela, a pasta de uma sessão do agente é selecionada, uma seta é desenhada até o README dela e a imagem é copiada">
+  </picture>
 </p>
 
-A tela congela, você arrasta para escolher a região e, ao soltar, a imagem já está na área de transferência. O Ctrl+V funciona na hora, sem esperar o programa salvar nada.
+A tela congela, você arrasta sobre o que quer e, ao soltar, a imagem já está na área de transferência: o Ctrl+V funciona na hora. Uma tela inteira de 3440×1440 vai em 16 ms (medido).
 
-Passe o mouse sobre uma janela, um painel ou até um botão dentro do navegador e clique: o Trailshot seleciona o elemento inteiro. A rodinha do mouse troca de nível (botão, painel, janela). Depois é só ajustar as bordas e anotar com lápis, linha, seta, retângulo, marca-texto, texto e borrar, em oito cores, com desfazer. Copiar continua sendo só o Enter.
+Passe o mouse sobre uma janela, um painel ou até um botão dentro do navegador e clique: o Trailshot seleciona exatamente aquilo. A rodinha do mouse troca de nível (botão, painel, janela). Depois é só ajustar as bordas e anotar com lápis, linha, seta, retângulo, marca-texto, texto e borrar, em oito cores, com desfazer. Copiar continua sendo só o Enter.
 
 ### Esconda nomes, e-mails e telefones
 
 <p align="center">
-  <img src="docs/img/borrar.gif" width="800" alt="Print Screen numa lista de clientes, a ferramenta Borrar passa por cima das colunas de e-mail e telefone, que ficam ilegíveis, e a imagem é copiada">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/borrar-escuro.gif">
+    <img src="docs/img/borrar.gif" width="800" alt="Print Screen numa lista de clientes de exemplo, a ferramenta Borrar passa por cima das colunas de e-mail e telefone, que ficam ilegíveis, e a imagem é copiada">
+  </picture>
 </p>
 
-Escolha **Borrar** (o ícone de gota) na barra e arraste por cima do que não pode aparecer: fica ilegível antes de o print sair da sua tela. O seu agente também borra: num fluxo documentado, ele esconde os dados pessoais antes de entregar a trilha.
+Escolha **Borrar** (o ícone de gota) na barra e arraste por cima do que não pode aparecer: fica ilegível antes de o print sair da sua tela (a lista acima é de exemplo). O seu agente também borra, nos prints e nas gravações: num fluxo documentado, ele esconde os dados pessoais antes de entregar a trilha.
 
 ## Vídeo e GIF
 
 <p align="center">
-  <img src="docs/img/gravando.png" width="800" alt="Região marcada em vermelho com a barra de gravação: tempo, som do computador, microfone, pausar e parar">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/gravando-escuro.png">
+    <img src="docs/img/gravando.png" width="800" alt="Região marcada em vermelho com a barra de gravação: tempo, som do computador, microfone, pausar e parar">
+  </picture>
 </p>
 
 - **Vídeo MP4** (H.264 ou HEVC) com o encoder de hardware da sua placa de vídeo, com o som do computador e o microfone que você escolher. Dá para ligar e desligar cada um, ou trocar de microfone, durante a gravação.
 - **GIF** com as cores escolhidas quadro a quadro; cada quadro guarda só o que mudou, então os arquivos ficam pequenos.
 - Grave uma região, uma janela (seguida se você mover) ou a tela inteira. A gravação atravessa monitores e pausa sozinha se a janela gravada for minimizada.
 
-## As cores certas no HDR
+## As cores certas, até com o HDR ligado
 
-Com o HDR ligado, muitas ferramentas de captura entregam prints lavados, porque leem a tela pelo caminho antigo de captura em SDR (GDI). O Trailshot captura a imagem HDR inteira e converte usando o nível de branco do seu monitor. O resultado fica igual ao que você vê, até por cima de jogos em tela cheia, e o seu agente recebe as mesmas cores certas.
+| Print comum | Trailshot |
+|---|---|
+| <img src="docs/img/hdr-antigo.jpg" alt="A foto HDR capturada do jeito comum: o céu e o sol estouram e as cores mudam"> | <img src="docs/img/hdr-trailshot.jpg" alt="A mesma foto HDR capturada pelo Trailshot: o céu e o sol ficam como na tela"> |
+
+Muitas ferramentas de captura leem a tela pelo caminho antigo do Windows: com o HDR ligado, o céu e o sol estouram e as cores mudam. O Trailshot captura a imagem completa e converte com o nível de branco do seu monitor. O print fica igual ao que você vê, em fotos, vídeos e jogos, e o seu agente recebe as mesmas cores.
+
+<sub>A mesma foto HDR, no mesmo monitor, capturada pelos dois caminhos. Foto: Spruit Sunrise, de Greg Zaal (Poly Haven, domínio público).</sub>
 
 ## Configurações e atalhos
 
@@ -204,7 +269,9 @@ Depois: [conecte o seu agente](#conectar-o-seu-agente).
 
 Prefere não instalar? Baixe o **trailshot.exe** da [versão mais recente](https://github.com/lucasndas/trailshot-releases/releases/latest) e abra direto (as ações do agente precisam do instalador, que traz o componente agent-desktop).
 
-**"O Windows protegeu o computador"**: o instalador ainda não tem assinatura digital, então o Windows mostra esse aviso na primeira vez. Clique em *Mais informações* e depois em *Executar assim mesmo*. Para conferir o download, compare com o `SHA256SUMS.txt` da [versão](https://github.com/lucasndas/trailshot-releases/releases/latest): `Get-FileHash trailshot-setup.exe` no PowerShell.
+**"O Windows protegeu o computador"**: é o SmartScreen; o instalador ainda não tem assinatura digital, então o Windows mostra esse aviso na primeira vez. Clique em *Mais informações* e depois em *Executar assim mesmo*.
+
+**Para conferir o download**, baixe o `SHA256SUMS.txt` da mesma [versão](https://github.com/lucasndas/trailshot-releases/releases/latest) e, no PowerShell, na pasta do download, rode `Get-FileHash .\trailshot-setup.exe`. O `Hash` que aparece tem que ser igual ao da linha de `trailshot-setup.exe` no `SHA256SUMS.txt` (maiúsculas ou minúsculas não importam).
 
 **O Print Screen abre a Ferramenta de Captura?** Na página Geral das Configurações, o Trailshot mostra um aviso e corrige com um clique.
 
@@ -220,8 +287,8 @@ Windows 10 ou 11, 64 bits. Nas edições "N" do Windows, a gravação de vídeo 
 
 ## Suporte, privacidade e termos
 
-- Achou um problema ou tem uma ideia? [Abra uma issue](https://github.com/lucasndas/trailshot-releases/issues).
-- Problema de segurança? Veja [como relatar em particular](https://trailshot.app/pt/seguranca/).
+- Achou um problema ou tem uma ideia? [Abra um problema no GitHub](https://github.com/lucasndas/trailshot-releases/issues).
+- Algo em particular, ou um problema de segurança? Escreva para hello@trailshot.app (para segurança, com "Segurança" no assunto; [detalhes](https://trailshot.app/pt/seguranca/)).
 - [Política de privacidade](https://trailshot.app/pt/privacidade/) e [termos de uso](https://trailshot.app/pt/termos/).
 
 ## Licenças
