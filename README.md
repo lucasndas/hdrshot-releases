@@ -166,7 +166,7 @@ Every image result says how its pixels map to screen coordinates.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-pedido-claro-en.png">
-    <img src="docs/img/aviso-pedido-escuro-en.png" width="440" alt="An AI agent asks for permission to record a video of the Chrome window for 30 s, with Deny and Allow buttons and the time left before it denies on its own">
+    <img src="docs/img/aviso-pedido-escuro-en.png" width="440" alt="Claude Code asks for permission to record a video of the Chrome window for 30 s, with Deny and Allow buttons and the time left before it denies on its own">
   </picture>
   <br>
   <sub><b>Ask first:</b> nothing is captured until you click Allow.</sub>
@@ -175,7 +175,7 @@ Every image result says how its pixels map to screen coordinates.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-mudanca-claro-en.png">
-    <img src="docs/img/aviso-mudanca-escuro-en.png" width="440" alt="An AI agent asks to raise the max recording length from 1 to 2 minutes and says why">
+    <img src="docs/img/aviso-mudanca-escuro-en.png" width="440" alt="Claude Code asks to raise the max recording length from 1 to 2 minutes and says why">
   </picture>
   <br>
   <sub><b>Changing a limit:</b> the agent says what it needs and why.</sub>

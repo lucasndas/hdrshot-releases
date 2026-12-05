@@ -166,7 +166,7 @@ Toda imagem devolvida diz como os pixels dela correspondem às coordenadas da te
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-pedido-claro.png">
-    <img src="docs/img/aviso-pedido-escuro.png" width="440" alt="Um agente de IA pede permissão para gravar vídeo da janela do Chrome por 30 s, com os botões Negar e Permitir e o tempo que falta para negar sozinho">
+    <img src="docs/img/aviso-pedido-escuro.png" width="440" alt="O Claude Code pede permissão para gravar vídeo da janela do Chrome por 30 s, com os botões Negar e Permitir e o tempo que falta para negar sozinho">
   </picture>
   <br>
   <sub><b>Perguntar antes:</b> nada é capturado até você clicar em Permitir.</sub>
@@ -175,7 +175,7 @@ Toda imagem devolvida diz como os pixels dela correspondem às coordenadas da te
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/img/aviso-mudanca-claro.png">
-    <img src="docs/img/aviso-mudanca-escuro.png" width="440" alt="Um agente de IA pede para aumentar a duração máxima das gravações de 1 para 2 minutos e explica o motivo">
+    <img src="docs/img/aviso-mudanca-escuro.png" width="440" alt="O Claude Code pede para aumentar a duração máxima das gravações de 1 para 2 minutos e explica o motivo">
   </picture>
   <br>
   <sub><b>Mudar um limite:</b> o agente diz o que precisa e por quê.</sub>
